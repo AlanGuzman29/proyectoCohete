@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Módulo de servicio, familia B">
-<title>Módulo de servicio — B</title>
-<defs>
-<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#55c9e8"/><stop offset=".55" stop-color="#55c9e8"/><stop offset="1" stop-color="#60778e"/></linearGradient>
-<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#55c9e8"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
-</defs>
-<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
-<g transform="translate(14.400000000000002 0) scale(0.84 1)" stroke-linejoin="round"><rect x="64" y="39" width="52" height="53" fill="url(#body)"/><ellipse cx="90.0" cy="92" rx="26.0" ry="5" fill="url(#body)"/><ellipse cx="90.0" cy="39" rx="26.0" ry="5" fill="url(#cap)"/><path d="M68 47H79V82H68Z M96 47H105V82H96Z" fill="#f0f5f9" stroke="#93a5b7"/><path d="M54 56H63V66H54Z M117 56H126V66H117Z" fill="#9caebe"/><path d="M50 56H55M50 66H55M125 56H130M125 66H130" stroke="#f4f7fa" stroke-width="3"/><path d="M84.72,94 L95.28,94 Q95.76,107.2 102.0,118 Q90,123 78.0,118 Q84.24,107.2 84.72,94Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="90" cy="118" rx="12.0" ry="3" fill="#14212e"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Módulo con alas solares, familia B">
+<title>Módulo de Servicio con Alas Solares — B</title>
+<ellipse cx="90" cy="128" rx="44" ry="5" fill="#000" opacity=".24"/>
+<rect x="14" y="54" width="52" height="20" rx="2" fill="#1e40af" stroke="#38bdf8" stroke-width="1.5"/>
+<rect x="114" y="54" width="52" height="20" rx="2" fill="#1e40af" stroke="#38bdf8" stroke-width="1.5"/>
+<line x1="28" y1="54" x2="28" y2="74" stroke="#60a5fa"/><line x1="42" y1="54" x2="42" y2="74" stroke="#60a5fa"/><line x1="56" y1="54" x2="56" y2="74" stroke="#60a5fa"/>
+<line x1="124" y1="54" x2="124" y2="74" stroke="#60a5fa"/><line x1="138" y1="54" x2="138" y2="74" stroke="#60a5fa"/><line x1="152" y1="54" x2="152" y2="74" stroke="#60a5fa"/>
+<rect x="66" y="38" width="48" height="52" rx="4" fill="#55c9e8" stroke="#1e293b"/>
+<circle cx="90" cy="64" r="9" fill="#f59e0b"/>
+<polygon points="82,90 77,114 103,114 98,90" fill="#334155"/>
 </svg>

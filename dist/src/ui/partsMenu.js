@@ -76,7 +76,10 @@ export class PartsMenu {
     this.controller.highlightPart(part, true);
     this.controller.showPartInfo(part.name, part.isSnapped ? 'Pieza acoplada al cohete.' : 'Pieza separada del cohete.');
     this.refresh();
-    if (focus) this.focus();
+    if (focus) {
+      this.focus();
+      document.querySelector('.variant-cards')?.scrollIntoView?.({block:'nearest',behavior:'smooth'});
+    }
   }
 
   focus() {

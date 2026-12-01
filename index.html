@@ -4,25 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ensamblador 3D de Cohete Orbital Multietapa | Equipo 9</title>
+  <link rel="icon" type="image/svg+xml" href="./src/assets/icons/rocket.svg">
   <link rel="stylesheet" href="./src/assets/styles/main.css">
-  
-  <!-- Motor Gráfico 3D Babylon.js (RNF-05) -->
-  <script src="https://cdn.babylonjs.com/babylon.js"></script>
-  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./src/assets/styles/steam.css">
+  <link rel="stylesheet" href="./src/assets/styles/sandbox.css">
+  <!-- Motor Gráfico 3D Babylon.js local (RNF-05, 100% sin internet) -->
+  <script defer src="./src/vendor/babylon.js"></script>
+  <script defer src="./src/vendor/babylonjs.loaders.min.js"></script>
 </head>
-<body>
+<body data-mobile-view="scene">
+  <div id="loading-screen" role="status">
+    <h1>Cohete STEAM</h1>
+    <p>Cargando laboratorio…</p>
+    <progress id="loading-progress" max="100" value="0"></progress>
+    <span id="loading-percent">0%</span>
+    <p id="loading-error" hidden></p>
+  </div>
+
   <div id="app-container">
-    <!-- Lienzo 3D Interactivo a pantalla completa -->
     <canvas id="renderCanvas"></canvas>
 
-    <!-- Barra Superior Limpia y Minimalista -->
     <header class="header-bar">
       <div class="brand-section">
         <div class="brand-title">Cohete Orbital Saturn V</div>
         <div class="brand-subtitle">9 PARTES • 27 VARIANTES</div>
       </div>
 
-      <!-- Barra de Progreso de Ensamblaje -->
       <div class="assembly-tracker">
         <span class="tracker-label">Piezas Ensambladas:</span>
         <strong id="assembly-counter" class="tracker-count">9 / 9</strong>
@@ -31,16 +39,34 @@
         </div>
       </div>
 
-      <!-- Selectores de Cámara Rápida -->
       <div class="header-actions">
         <div class="camera-nav">
           <button id="cam-full" class="btn-cam active" title="Vista Cohete Completo">Completo</button>
-          <button id="cam-capsule" class="btn-cam" title="Detalle Superior (Módulo de Mando y Torre LES)">Cápsula</button>
-          <button id="cam-engines" class="btn-cam" title="Detalle de los motores y aletas seleccionados">Motores</button>
+          <button id="cam-capsule" class="btn-cam" title="Detalle Superior y Etapa Orbital">Cápsula</button>
+          <button id="cam-engines" class="btn-cam" title="Detalle de Booster y Retorno">Motores</button>
           <button id="cam-tower" class="btn-cam" title="Vista Torre de Lanzamiento Roja">Torre LUT</button>
+          <button id="cam-ship" class="btn-cam" title="Vista Barcaza Autónoma de Aterrizaje">Barcaza</button>
+          <button id="cam-moon" class="btn-cam" title="Vista de la Luna">Luna</button>
         </div>
       </div>
     </header>
+
+    <nav class="steam-bar" aria-label="Fases STEAM">
+      <div id="steam-nav"></div>
+      <span id="progress-label">0/5</span>
+      <button id="btn-learning" type="button">Fases STEAM</button>
+      <button id="btn-demo-mode" type="button" aria-pressed="false">Modo exposición</button>
+      <button id="btn-bitacora" type="button">Bitácora y equipo</button>
+      <label>Idioma <select id="language-select" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select></label>
+    </nav>
+
+    <nav class="mobile-panels" aria-label="Vista">
+      <button data-mobile-view="scene" aria-pressed="true">Vista 3D</button>
+      <button data-mobile-view="parts" aria-pressed="false">Piezas</button>
+      <button data-mobile-view="telemetry" aria-pressed="false">Datos</button>
+    </nav>
+    <p id="app-message" role="status" aria-live="polite"></p>
+    <div id="assembly-lock" class="assembly-lock" hidden></div>
 
     <aside class="parts-panel" aria-labelledby="parts-heading">
       <div class="parts-panel-heading">
@@ -70,7 +96,71 @@
       </div>
     </aside>
 
-    <!-- Indicador Flotante de la Pieza Seleccionada / Arrastrada -->
+    <aside class="flight-telemetry" aria-label="Telemetría en vivo">
+      <h2>Telemetría en vivo</h2>
+      <strong id="hud-mission-time">T+0.0 s</strong>
+      <p id="hud-phase-badge">PRE_LAUNCH</p>
+      <dl>
+        <dt>Altitud</dt><dd id="hud-mini-alt">0 km</dd>
+        <dt>Velocidad</dt><dd id="hud-mini-vel">0 m/s</dd>
+        <dt>G</dt><dd id="hud-mini-g">1 G</dd>
+      </dl>
+      <p>Combustible 1 <span id="hud-mini-fuel-text-s1">100%</span></p>
+      <div class="fuel-track"><div id="hud-mini-fuel-s1"></div></div>
+      <p>Combustible 2 + 3 <span id="hud-mini-fuel-text-s2">100%</span></p>
+      <div class="fuel-track"><div id="hud-mini-fuel-s2"></div></div>
+      <details>
+        <summary>3D · Booster · Órbita</summary>
+        <dl>
+          <dt>Altitud 1</dt><dd id="det-s1-alt"></dd>
+          <dt>Velocidad 1</dt><dd id="det-s1-vel"></dd>
+          <dt>Altitud 2</dt><dd id="det-s2-alt"></dd>
+          <dt>Velocidad 2</dt><dd id="det-s2-vel"></dd>
+          <dt>Apogeo</dt><dd id="det-s2-apo"></dd>
+          <dt>Perigeo</dt><dd id="det-s2-peri"></dd>
+        </dl>
+        <p id="det-position"></p>
+        <p id="det-velocity"></p>
+      </details>
+      <details>
+        <summary>Max-Q · Termodinámica</summary>
+        <dl>
+          <dt>Q</dt><dd id="det-dynamic-q"></dd>
+          <dt>Max-Q</dt><dd id="det-max-q"></dd>
+          <dt>Temperatura de pared</dt><dd id="det-wall"></dd>
+          <dt>Refrigerante</dt><dd id="det-coolant"></dd>
+          <dt>Carga estructural</dt><dd id="det-load"></dd>
+          <dt>Vibración</dt><dd id="det-vibration"></dd>
+        </dl>
+      </details>
+      <div class="chart-options">
+        <button id="chart-ALL">Todo</button>
+        <button id="chart-ALTITUDE">Altitud</button>
+        <button id="chart-VELOCITY">Velocidad</button>
+        <button id="chart-ACCEL">G</button>
+        <button id="chart-FUEL">Combustible</button>
+      </div>
+      <canvas id="telemetry-chart" aria-label="Gráficas de telemetría" role="img"></canvas>
+      <p id="det-event-feed"></p>
+      <button id="export-telemetry">Exportar telemetría</button>
+    </aside>
+
+    <section id="mission-result" hidden role="status" aria-live="polite">
+      <h2 id="result-title"></h2>
+      <p id="result-description"></p>
+      <div class="result-actions">
+        <button id="btn-reset-result" type="button">Reiniciar en plataforma</button>
+      </div>
+    </section>
+
+    <div class="simulation-controls" aria-label="Controles de simulación">
+      <button id="btn-play">Iniciar / reanudar</button>
+      <button id="btn-pause">Pausar</button>
+      <button id="btn-reset">Reiniciar</button>
+      <button id="btn-speed"><span id="speed-label">1x</span></button>
+      <button id="btn-separate">Separar etapas</button>
+    </div>
+
     <div id="part-info-pill" class="part-info-floating">
       <div class="pill-dot"></div>
       <div class="pill-content">
@@ -79,10 +169,8 @@
       </div>
     </div>
 
-    <!-- Barra Inferior Flotante de Montaje y Despiece -->
     <div class="bottom-dock">
       <div class="assembly-controls-card">
-        <!-- Control Deslizante de Vista Explosionada (Despiece) -->
         <div class="slider-control-group">
           <div class="slider-header">
             <span class="slider-title">Despiece / Vista Explosionada:</span>
@@ -93,9 +181,7 @@
 
         <div class="toolbar-v-divider"></div>
 
-        <!-- Botones de Acción de Ensamblaje -->
         <div class="assembly-actions-group">
-          <!-- Botón Desarmar para Montaje Manual (Puzzle 3D por Arrastre) -->
           <button id="btn-disassemble-manual" class="btn-action btn-secondary" title="Separar las piezas para arrastrarlas y encajarlas una por una">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/>
@@ -105,7 +191,6 @@
             Desarmar (Arrastrar Piezas)
           </button>
 
-          <!-- Botón Auto-Ensamblar Todo -->
           <button id="btn-assemble-all" class="btn-action btn-secondary" title="Unir todas las piezas instantáneamente">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
@@ -113,7 +198,6 @@
             Ensamblar Todo
           </button>
 
-          <!-- Botón Lanzar Cohete (Retrae brazos de la torre roja y enciende motores) -->
           <button id="btn-launch-rocket" class="btn-action btn-launch" title="Retrae los brazos de la torre e inicia el despegue">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>
@@ -125,7 +209,65 @@
     </div>
   </div>
 
-  <!-- Script principal en Vanilla JS con ES6 Modules (RNF-02) -->
-  <script type="module" src="./src/main.js"></script>
+  <dialog id="learning-panel" aria-labelledby="learning-title">
+    <header class="dialog-header">
+      <h2 id="learning-title" tabindex="-1">Fases STEAM</h2>
+      <div class="dialog-actions">
+        <button id="btn-demo-unlock" type="button">Modo exposición (desbloquear)</button>
+        <button id="btn-close-learning">Cerrar</button>
+      </div>
+    </header>
+    <p id="learning-status" role="status" aria-live="polite"></p>
+    <div id="learning-body"></div>
+  </dialog>
+
+  <dialog id="bitacora-modal" aria-labelledby="log-title">
+    <header class="dialog-header">
+      <h2 id="log-title">Bitácora y equipo</h2>
+      <button id="btn-close-bitacora">Cerrar</button>
+    </header>
+    <h3>Evento</h3>
+    <div id="mission-log"></div>
+    <h3>Evaluación</h3>
+    <table>
+      <thead><tr><th>Objetivo</th><th>Fase</th><th>Resultado</th></tr></thead>
+      <tbody id="assessment-table"></tbody>
+    </table>
+    <h3>Responsable propuesto</h3>
+    <p>La asignación es una propuesta para revisión del equipo.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Prioridad</th><th>Tarea</th><th>Responsable propuesto</th><th>Estado</th></tr></thead>
+        <tbody id="tasks-table"></tbody>
+      </table>
+    </div>
+    <button id="export-evidence">Exportar evidencia</button>
+    <h3>Nota del modelo</h3>
+    <p>Simulación educativa 3DOF: traslación en tres ejes; no es un modelo certificado de ingeniería.</p>
+  </dialog>
+
+  <script type="module" src="./src/main.js" onerror="window.__coheteScriptErr='./src/main.js'"></script>
+  <script>
+    window.addEventListener('error', (ev) => {
+      if (ev?.target?.tagName === 'SCRIPT') {
+        const errEl = document.getElementById('loading-error');
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = 'Error al cargar script local (' + (ev.target.src || 'módulo') + '). Reinicia el servidor y recarga la página.';
+        }
+      }
+    }, true);
+    setTimeout(() => {
+      const screen = document.getElementById('loading-screen');
+      const errEl = document.getElementById('loading-error');
+      const pct = Number(document.getElementById('loading-progress')?.value || 0);
+      if (screen && !screen.hidden && !window.__coheteAppInitStarted && pct === 0 && errEl && errEl.hidden) {
+        errEl.hidden = false;
+        errEl.textContent = window.__coheteScriptErr
+          ? 'No se pudo cargar ./src/main.js desde el servidor local.'
+          : 'La carga se detuvo en 0% al descargar los módulos locales. Reinicia el servidor (iniciar_simulador.bat) y recarga con Ctrl+Shift+R.';
+      }
+    }, 10000);
+  </script>
 </body>
 </html>

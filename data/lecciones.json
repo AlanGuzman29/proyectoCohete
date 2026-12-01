@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "math-rocket",
+      "phase": "M",
+      "title": {
+        "es": "Ecuación del cohete",
+        "en": "Rocket equation"
+      },
+      "content": {
+        "es": "El cambio ideal de velocidad es Δv = Isp · g0 · ln(m0/mf). El resultado está en m/s. El cálculo ideal no incluye pérdidas por gravedad ni resistencia.",
+        "en": "Ideal velocity change is Δv = Isp · g0 · ln(m0/mf), in m/s. The ideal calculation excludes gravity and drag losses."
+      },
+      "questions": [
+        {
+          "id": "math-rocket-0",
+          "prompt": {
+            "es": "¿Qué ocurre si aumenta m0/mf manteniendo Isp?",
+            "en": "What happens if m0/mf increases at constant Isp?"
+          },
+          "options": {
+            "es": [
+              "Aumenta Δv",
+              "Disminuye Δv",
+              "No cambia"
+            ],
+            "en": [
+              "Delta-v increases",
+              "Delta-v decreases",
+              "No change"
+            ]
+          },
+          "correct": 0
+        },
+        {
+          "id": "math-rocket-1",
+          "prompt": {
+            "es": "¿Qué representa mf?",
+            "en": "What does mf represent?"
+          },
+          "options": {
+            "es": [
+              "Masa final después de consumir propelente",
+              "Masa de combustible solamente",
+              "Empuje"
+            ],
+            "en": [
+              "Final mass after burning propellant",
+              "Propellant mass only",
+              "Thrust"
+            ]
+          },
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "math-twr",
+      "phase": "M",
+      "title": {
+        "es": "Empuje y peso",
+        "en": "Thrust and weight"
+      },
+      "content": {
+        "es": "TWR = F/(m · g0), con F en newtons y m en kg. TWR mayor que uno permite aceleración inicial hacia arriba si el empuje es vertical. g0 = 9.80665 m/s².",
+        "en": "TWR = F/(m · g0), with F in newtons and m in kg. TWR above one allows initial upward acceleration with vertical thrust. g0 = 9.80665 m/s²."
+      },
+      "questions": [
+        {
+          "id": "math-twr-0",
+          "prompt": {
+            "es": "¿Qué unidades tiene TWR?",
+            "en": "What are the units of TWR?"
+          },
+          "options": {
+            "es": [
+              "N",
+              "No tiene unidades",
+              "m/s"
+            ],
+            "en": [
+              "N",
+              "Dimensionless",
+              "m/s"
+            ]
+          },
+          "correct": 1
+        },
+        {
+          "id": "math-twr-1",
+          "prompt": {
+            "es": "Con TWR menor que uno, al inicio el cohete…",
+            "en": "With initial TWR below one the rocket…"
+          },
+          "options": {
+            "es": [
+              "No puede ascender por su empuje",
+              "Siempre entra en órbita",
+              "Aterriza"
+            ],
+            "en": [
+              "Cannot lift off under its thrust",
+              "Always reaches orbit",
+              "Lands"
+            ]
+          },
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "phase": "S",
+      "title": {
+        "es": "Toberas, criogenia y Max-Q",
+        "en": "Nozzles, cryogenics and Max-Q"
+      },
+      "content": {
+        "es": "La expansión de una tobera transforma energía térmica en velocidad del escape. El enfriamiento regenerativo reduce la temperatura de pared y calienta el refrigerante. Q = ½ρv²; Max-Q es el máximo observado durante el vuelo. El laboratorio usa gases ideales y un modelo térmico concentrado.",
+        "en": "A nozzle converts thermal energy into exhaust velocity. Regenerative cooling reduces wall temperature and warms the coolant. Q = ½ρv²; Max-Q is the largest observed value in flight. This lab uses ideal gases and a lumped thermal model."
+      },
+      "questions": [
+        {
+          "id": "science-0",
+          "prompt": {
+            "es": "Si se duplica la velocidad con densidad constante, Q…",
+            "en": "At constant density, doubling speed makes Q…"
+          },
+          "options": {
+            "es": [
+              "Cuatro veces mayor",
+              "Dos veces mayor",
+              "Igual"
+            ],
+            "en": [
+              "Four times larger",
+              "Twice as large",
+              "Unchanged"
+            ]
+          },
+          "correct": 0
+        },
+        {
+          "id": "science-1",
+          "prompt": {
+            "es": "¿Qué ayuda a enfriar la pared?",
+            "en": "What helps cool the wall?"
+          },
+          "options": {
+            "es": [
+              "Aumentar el enfriamiento regenerativo",
+              "Quitar el refrigerante",
+              "Cerrar las aletas"
+            ],
+            "en": [
+              "Increasing regenerative cooling",
+              "Removing coolant",
+              "Closing fins"
+            ]
+          },
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "phase": "E",
+      "title": {
+        "es": "Ensamblaje y compatibilidad",
+        "en": "Assembly and compatibility"
+      },
+      "content": {
+        "es": "Las nueve partes tienen tres variantes A, B y C. En este catálogo conceptual, las uniones vecinas deben usar la misma familia. Los motores y tanques requieren el combustible indicado. Una pieza colocada puede seguir siendo incompatible.",
+        "en": "Each of the nine parts has A, B and C variants. In this conceptual catalog adjacent joints must use the same family. Engines and tanks require their specified fuel. A mounted part may still be incompatible."
+      },
+      "questions": [
+        {
+          "id": "engineering-0",
+          "prompt": {
+            "es": "Una unión A con B es…",
+            "en": "An A-to-B joint is…"
+          },
+          "options": {
+            "es": [
+              "Incompatible en este catálogo",
+              "Siempre compatible",
+              "Una órbita"
+            ],
+            "en": [
+              "Incompatible in this catalog",
+              "Always compatible",
+              "An orbit"
+            ]
+          },
+          "correct": 0
+        },
+        {
+          "id": "engineering-1",
+          "prompt": {
+            "es": "¿Montar todas las piezas garantiza un vuelo válido?",
+            "en": "Does mounting all parts guarantee a valid flight?"
+          },
+          "options": {
+            "es": [
+              "Sí",
+              "No, hay que verificar combustible y conexiones",
+              "Solo de noche"
+            ],
+            "en": [
+              "Yes",
+              "No, check fuel and joints",
+              "Only at night"
+            ]
+          },
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "phase": "T",
+      "title": {
+        "es": "Guiado por bloques",
+        "en": "Block guidance"
+      },
+      "content": {
+        "es": "El programa se evalúa de arriba hacia abajo en cada paso de retorno. Si se repite una acción, prevalece el último bloque que cumpla su condición. Guiar controla X/Z, frenar controla la velocidad vertical y desplegar patas prepara el contacto. Un bloque de acelerador puede reemplazar el frenado automático.",
+        "en": "Blocks run top to bottom on each return step. For repeated actions the last matching block wins. Guide controls X/Z, brake controls vertical speed and legs prepare contact. A throttle block can override automatic braking."
+      },
+      "questions": [
+        {
+          "id": "technology-0",
+          "prompt": {
+            "es": "Dos bloques coinciden para la misma acción. ¿Cuál se usa?",
+            "en": "Two matching blocks set the same action. Which wins?"
+          },
+          "options": {
+            "es": [
+              "El último",
+              "El primero siempre",
+              "Ninguno"
+            ],
+            "en": [
+              "The last",
+              "Always the first",
+              "Neither"
+            ]
+          },
+          "correct": 0
+        },
+        {
+          "id": "technology-1",
+          "prompt": {
+            "es": "Para un contacto seguro se necesita…",
+            "en": "Safe touchdown requires…"
+          },
+          "options": {
+            "es": [
+              "Solo color",
+              "Velocidad baja, patas y posición sobre la barcaza",
+              "Máximo acelerador"
+            ],
+            "en": [
+              "Color only",
+              "Low speed, legs and position over the ship",
+              "Maximum throttle"
+            ]
+          },
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "phase": "A",
+      "title": {
+        "es": "Diseño y comunicación visual",
+        "en": "Design and visual communication"
+      },
+      "content": {
+        "es": "El acabado y la intensidad visual de la pluma comunican la identidad del vehículo. Los colores de la llama dependen del combustible en esta visualización didáctica. La intensidad visual no cambia el empuje físico. Combina color con texto para comunicar alertas.",
+        "en": "Finish and visual plume intensity communicate vehicle identity. Flame colors follow the propellant in this educational visualization. Visual intensity does not change physical thrust. Combine color and text for warnings."
+      },
+      "questions": [
+        {
+          "id": "art-0",
+          "prompt": {
+            "es": "Cambiar el acabado modifica el TWR…",
+            "en": "Changing the finish changes TWR…"
+          },
+          "options": {
+            "es": [
+              "No, es una decisión visual",
+              "Sí, siempre",
+              "Solo en órbita"
+            ],
+            "en": [
+              "No, it is a visual choice",
+              "Yes, always",
+              "Only in orbit"
+            ]
+          },
+          "correct": 0
+        },
+        {
+          "id": "art-1",
+          "prompt": {
+            "es": "Una alerta accesible debe usar…",
+            "en": "An accessible warning should use…"
+          },
+          "options": {
+            "es": [
+              "Solo rojo",
+              "Texto además de color",
+              "Solo sonido"
+            ],
+            "en": [
+              "Only red",
+              "Text as well as color",
+              "Only sound"
+            ]
+          },
+          "correct": 1
+        }
+      ]
+    }
+  ]
+}

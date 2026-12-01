@@ -1,0 +1,34 @@
+VERIFICACIÓN DE LA ENTREGA
+
+27 pruebas de Node aprobadas: 9 de catálogo/montaje y 18 de física/aprendizaje.
+Prueba de navegador en Microsoft Edge sin interfaz, escritorio 1440 x 1000.
+Recorrido por las fases M, S, E, T y A a través de sus controles y cuestionarios.
+Prueba del programa por bloques, montaje de una variante y lanzamiento.
+Arrastre nativo de B y A al cohete, incompatibilidad y corrección comprobadas.
+Confirmación de desarmado probada tanto al cancelar como al aceptar.
+Pausa, reanudación y reinicio comprobados.
+Persistencia del avance tras recargar y cambio de español a inglés.
+Recarga sin conexión utilizando el service worker y su caché.
+Cero errores JavaScript y cero solicitudes a dominios externos durante el recorrido.
+Revisión visual de escritorio y celular 390 x 844.
+Los 3 glTF se cargaron en el navegador; los archivos locales se validaron como JSON.
+
+Misión nominal de referencia con familia A y laboratorio por defecto:
+Órbita y recuperación completas aproximadamente a T+612.54 segundos.
+Velocidad de contacto aproximada: 0.016 m/s, inferior a 0.15 m/s.
+La ejecución de prueba acelera el tiempo físico mediante llamadas al mismo motor;
+no sustituye una sesión de diez minutos observada por un alumno.
+
+Pendiente con el equipo:
+Prueba manual de arrastre táctil en un dispositivo físico.
+Validación del arranque sin Internet en otra computadora del aula.
+Revisión de contenido, traducciones y supuestos físicos por el profesor.
+Confirmación de responsables y revisión artística de las variantes glTF.
+
+VERSIÓN SIMPLIFICADA
+
+Las 27 pruebas de Node pasaron nuevamente. En Chrome se completaron las cinco
+prácticas, se abrieron y evaluaron los cuestionarios de Matemáticas por separado,
+se verificó el montaje y se completó la misión. También se comprobó el guardado
+del avance al recargar. La prueba sirvió los archivos locales al navegador con
+Playwright. La caché del navegador corresponde a la verificación anterior.

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "objectives": [
+    {
+      "id": "M1",
+      "phase": "M",
+      "description": {
+        "es": "Calcular Δv y TWR con error relativo no mayor al 2 %.",
+        "en": "Compute delta-v and TWR within 2%."
+      },
+      "evidence": "M"
+    },
+    {
+      "id": "S1",
+      "phase": "S",
+      "description": {
+        "es": "Comparar al menos dos experimentos de tobera y explicar Max-Q.",
+        "en": "Compare at least two nozzle experiments and explain Max-Q."
+      },
+      "evidence": "S"
+    },
+    {
+      "id": "E1",
+      "phase": "E",
+      "description": {
+        "es": "Montar una variante y obtener nueve piezas compatibles.",
+        "en": "Install a variant and produce nine compatible parts."
+      },
+      "evidence": "E"
+    },
+    {
+      "id": "T1",
+      "phase": "T",
+      "description": {
+        "es": "Construir y probar un programa de recuperación por bloques.",
+        "en": "Build and test a block recovery program."
+      },
+      "evidence": "T"
+    },
+    {
+      "id": "A1",
+      "phase": "A",
+      "description": {
+        "es": "Aplicar un acabado y justificar su legibilidad.",
+        "en": "Apply a finish and justify its readability."
+      },
+      "evidence": "A"
+    }
+  ]
+}

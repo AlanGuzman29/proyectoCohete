@@ -12,9 +12,11 @@ export class ModularWorkshop {
     intro.textContent = 'Toca la imagen de una parte y arrastra una de sus tres variantes al cohete. También puedes usar Montar.';
     const fuels = document.createElement('section');
     fuels.className = 'fuel-selectors';
-    const heading = document.createElement('h2');
+    const fuelOptions = document.createElement('details');
+    const heading = document.createElement('summary');
     heading.textContent = 'Combustible por etapa';
-    fuels.append(heading);
+    fuelOptions.append(heading);
+    fuels.append(fuelOptions);
     this.fuelSelects = [0, 3, 5].map((slot, i) => {
       const label = document.createElement('label');
       label.textContent = `Etapa ${i + 1}`;
@@ -34,7 +36,7 @@ export class ModularWorkshop {
         controller.updateProgress();
       });
       label.append(select);
-      fuels.append(label);
+      fuelOptions.append(label);
       return select;
     });
     this.diagnostics = document.createElement('div');
@@ -118,6 +120,7 @@ export class ModularWorkshop {
   }
 
   beginDrag(variant) {
+    document.body?.classList.add('catalog-dragging');
     this.dragged = variant;
     this.menu.focus();
     this.dropHint.hidden = false;
@@ -126,6 +129,7 @@ export class ModularWorkshop {
   }
 
   endDrag() {
+    document.body?.classList.remove('catalog-dragging');
     this.dragged = null;
     this.dropHint.hidden = true;
     this.canvas.classList.remove('accepts-part');

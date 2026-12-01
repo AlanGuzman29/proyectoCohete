@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 /**
  * Motor de gráficos dinámicos de telemetría 2D en tiempo real
  * Implementado EXCLUSIVAMENTE con la API nativa de HTML5 Canvas 2D (RNF-07)
@@ -88,7 +89,7 @@ export class TelemetryChartRenderer {
     ctx.fillStyle = '#64748b';
     ctx.font = '12px "JetBrains Mono", Consolas, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText("ESPERANDO TELEMETRÍA EN TIEMPO REAL...", w / 2, h / 2);
+    ctx.fillText(t("ESPERANDO TELEMETRÍA EN TIEMPO REAL..."), w / 2, h / 2);
   }
 
   renderSplitGrid(ctx, w, h) {
@@ -127,7 +128,7 @@ export class TelemetryChartRenderer {
     ctx.font = '10px "JetBrains Mono", Consolas, monospace';
     ctx.fillStyle = this.colors.text;
     ctx.textAlign = 'left';
-    ctx.fillText(title, x + 10, y + 16);
+    ctx.fillText(t(title), x + 10, y + 16);
 
     const lastPoint = this.history[this.history.length - 1];
     const currVal = valSelector(lastPoint);
@@ -264,7 +265,7 @@ export class TelemetryChartRenderer {
     ctx.fillStyle = this.colors.textHighlight;
     ctx.font = '12px "JetBrains Mono", Consolas, monospace';
     ctx.textAlign = 'left';
-    ctx.fillText(title, pad + 10, pad + 18);
+    ctx.fillText(t(title), pad + 10, pad + 18);
 
     const last = this.history[this.history.length - 1];
     ctx.textAlign = 'right';
@@ -333,9 +334,9 @@ export class TelemetryChartRenderer {
 
       // Leyenda
       ctx.fillStyle = this.colors.fuelS1;
-      ctx.fillText("■ Etapa 1 (Booster)", gx + 30, gy - 8);
+      ctx.fillText(t("■ Etapa 1 (Booster)"), gx + 30, gy - 8);
       ctx.fillStyle = this.colors.fuelS2;
-      ctx.fillText("■ Etapa 2 (Orbital)", gx + 170, gy - 8);
+      ctx.fillText(t("■ Etapa 2 (Orbital)"), gx + 170, gy - 8);
     }
   }
 }

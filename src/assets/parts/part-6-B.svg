@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Cofia de carga, familia B">
-<title>Cofia de carga — B</title>
-<defs>
-<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#55c9e8"/><stop offset=".55" stop-color="#55c9e8"/><stop offset="1" stop-color="#60778e"/></linearGradient>
-<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#55c9e8"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
-</defs>
-<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
-<g transform="translate(14.400000000000002 0) scale(0.84 1)" stroke-linejoin="round"><path d="M70.0,30 L110.0,30 L119.5,105 Q90,113 60.5,105Z" fill="url(#body)"/><ellipse cx="90" cy="30" rx="20.0" ry="4" fill="url(#cap)"/><path d="M78 34L72 105M102 34L108 105M90 34V109" stroke="#657486" stroke-width="1.6"/><path d="M62 103Q90 113 118 103" fill="none" stroke="#bac7d2" stroke-width="3"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Cofia bivalva, familia B">
+<title>Cofia bivalva — B</title>
+<ellipse cx="90" cy="128" rx="40" ry="5" fill="#000" opacity=".24"/>
+<path d="M66 106 L58 68 L70 30 H110 L122 68 L114 106 Z" fill="#55c9e8" stroke="#1e293b" stroke-width="1.5"/>
+<line x1="90" y1="30" x2="90" y2="106" stroke="#172234" stroke-width="3.5"/>
+<ellipse cx="90" cy="30" rx="20" ry="4" fill="#e0f2fe"/>
 </svg>

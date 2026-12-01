@@ -1,0 +1,21 @@
+FUNDAMENTOS DEL MODELO EDUCATIVO
+
+Δv = Isp · g0 · ln(m0/mf)
+TWR = F/(m · g0)
+Q = 0.5 · densidad · velocidad_relativa²
+Arrastre = Q · Cd · área, opuesto al viento relativo.
+Aletas: fuerza lateral aproximada = Q · área_aletas · 2π · deflexión.
+El modelo térmico aproxima una pared con un único estado de temperatura.
+La velocidad ideal de escape está representada mediante el impulso específico.
+La órbita se comprueba con energía y momento angular específicos.
+
+Referencias consultadas:
+NASA Glenn, Ideal Rocket Equation
+https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/
+NASA Glenn, Rocket Thrust Equations y relaciones isentrópicas
+https://www.grc.nasa.gov/WWW/k-12/airplane/rktthsum.html
+NASA Glenn, Dynamic Pressure
+https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure-2/
+
+Las ecuaciones de referencia no validan los parámetros escogidos para este prototipo.
+Las tolerancias, perfiles de guiado y coeficientes son decisiones didácticas del proyecto.

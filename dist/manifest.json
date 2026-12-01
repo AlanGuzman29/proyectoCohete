@@ -1,0 +1,34 @@
+{
+  "name": "Cohete STEAM",
+  "short_name": "Cohete STEAM",
+  "description": "Taller modular y simulación educativa 3D de lanzamiento, órbita y recuperación.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#00cdd8",
+  "slug": "cohete-steam",
+  "cover": "./docs/mockup.png",
+  "icons": [
+    {
+      "src": "./src/assets/icons/rocket.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "objectives": [
+    "M1",
+    "S1",
+    "E1",
+    "T1",
+    "A1"
+  ],
+  "steam_mapping": {
+    "M": "Calcular Δv y TWR",
+    "S": "Experimentar con toberas y Max-Q",
+    "E": "Construir y validar",
+    "T": "Programar el aterrizaje",
+    "A": "Comunicar mediante diseño"
+  },
+  "model": "Educativo 3DOF; no certificado para diseñar vehículos reales"
+}

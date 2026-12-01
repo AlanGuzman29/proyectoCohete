@@ -1,131 +1,95 @@
-# Simulación y Ensamblador 3D de Cohete Orbital (Saturn V / Apolo)
-**Proyecto:** Prototipo Interactivo y Modelo 3D Armable por Piezas con Torre de Lanzamiento (LUT)  
-**Equipo:** 9  
-**Product Manager:** Ángel Emmanuel Ornelas Vázquez  
-**Integrantes:**
-- Alan Enrique Guzmán Velázquez (Modelado 3D & Babylon.js)
-- Hugo Alberto Montoya Guerrero (Front-End & Telemetría Canvas 2D)
-- Ángel Emmanuel Ornelas Vázquez (Product Manager & Kanban)
-- Axel Joakim Martínez Castro (Simulación Física & Dinámica Orbital)
+COHETE STEAM — ENTREGA INTEGRADA
 
----
+INICIO
+Extrae todo el ZIP y ejecuta iniciar_simulador.bat.
+No abras index.html directamente: los módulos y los datos necesitan el servidor local.
+La aplicación usa archivos locales y no requiere conexión a Internet.
+El servidor puede mantenerse funcionando sin conexión. Tras una primera carga completa,
+el service worker también permite recargar desde la caché del navegador.
 
-## Enlaces Oficiales
-- **Tablero Trello (Kanban):** [https://trello.com/invite/b/6adbb65f5600fd5586de4c56/ATTIca19c9508c4605e03d1a6222692ac2b33BF51C5B/proyectocohete](https://trello.com/invite/b/6adbb65f5600fd5586de4c56/ATTIca19c9508c4605e03d1a6222692ac2b33BF51C5B/proyectocohete)
-- **Repositorio GitHub:** [https://github.com/AlanGuzman29/proyectoCohete](https://github.com/AlanGuzman29/proyectoCohete)
+RECORRIDO DEL ALUMNO
+M: calcula Δv y TWR con los valores indicados. Se admite un error relativo del 2 %.
+Pulsa Comprobar cálculos para pasar a Ciencia.
+S: ejecuta dos experimentos distintos de tobera/enfriamiento y pulsa Completar fase y continuar.
+Los ajustes del laboratorio se aplican al modelo de vuelo.
+E: abre el taller, selecciona una imagen y monta una variante arrastrándola al modelo
+o con Montar. Verifica que las nueve partes estén acopladas y sean compatibles.
+Los combustibles están en el desplegable Combustible por etapa.
+T: agrega y ordena bloques, ajusta condiciones y acciones, prueba el programa y
+responde las preguntas. El programa guardado controla el retorno de la misión.
+A: aplica un color, ajusta la intensidad visual de la pluma y escribe una justificación.
+Pulsa Aplicar diseño y terminar para habilitar el lanzamiento.
+Cada fase tiene una sección Teoría y preguntas para la evaluación. Los seis módulos
+cuentan para la calificación. El avance entre fases depende de completar la práctica.
+El avance, los cuestionarios, el programa y la configuración se guardan localmente
+en el navegador. Cambiar de navegador, puerto o borrar sus datos crea otra sesión.
 
----
+SIMULACIÓN
+Iniciar/reanudar: aplica las mismas verificaciones que el botón Despegar.
+Pausar: congela el tiempo de simulación.
+Reiniciar: restaura el vehículo en la plataforma; conserva el avance del curso.
+Velocidad: 1x, 2x, 5x y 20x. La integración física mantiene pasos de 0.02 segundos.
+Separar etapas: disponible después de despegar y alcanzar al menos 1 km.
+La separación también se produce automáticamente al alcanzar la reserva de combustible.
+Las cámaras Completo, Cápsula, Motores y Torre permiten revisar la escena.
+Atajos fuera de formularios y diálogos: Espacio inicia/pausa, R reinicia, S separa.
+En celular usa Vista 3D, Piezas o Datos para alternar los paneles.
 
-## Cómo Ejecutar el Proyecto
+TELEMETRÍA Y EVALUACIÓN
+El panel derecho muestra altura, velocidad, G, combustible, Q, Max-Q, cargas,
+vibración, temperatura y posición/velocidad XYZ. Sus gráficas se actualizan en vivo.
+Bitácora y equipo muestra eventos, evaluación por objetivos y responsables propuestos.
+Exportar evidencia descarga avance, resultados, configuración y rúbrica en JSON.
+Exportar telemetría descarga un contenedor con muestras. Cada elemento de samples
+cumple data/telemetry.schema.json; el contenedor no es una muestra individual.
+El registro se limita a 4,000 muestras para controlar el uso de memoria.
+Idioma permite usar español o inglés, incluidos módulos y preguntas.
 
-### Opción 1: Ejecución Directa con un Solo Clic (Recomendado en Windows)
-Haga doble clic en el archivo:
-```text
-iniciar_simulador.bat
-```
-Esto levantará el servidor web local en `http://127.0.0.1:8080/` y abrirá automáticamente su navegador predeterminado.
+FÍSICA Y ALCANCE
+Modelo educativo de masa puntual con tres grados de libertad traslacionales.
+Integra altura y dos desplazamientos tangenciales con velocidades XYZ, gravedad
+variable, términos de curvatura, viento, arrastre y fuerzas de aletas según deflexión.
+Los coeficientes aerodinámicos y los límites estructurales son parámetros didácticos.
+No resuelve seis grados de libertad, flexión estructural, dinámica de fluidos ni química
+real de combustión. Las vibraciones son una señal visual ligada a la presión dinámica.
+La tobera usa expansión isentrópica de gas ideal; el enfriamiento es un modelo térmico
+concentrado. Se muestran temperatura del escape, pared y refrigerante aproximadas.
+Las piezas A/B/C son familias conceptuales; sus nombres no certifican vehículos reales.
+La primera etapa es recuperable dentro de esta actividad, aunque la forma del taller
+recuerda al Saturn V histórico, cuyas etapas no aterrizaban de esta manera.
 
----
+ATERRIZAJE Y ÓRBITA
+El guiado busca velocidad cero. La validación admite velocidad total de contacto
+menor o igual a 0.15 m/s, patas desplegadas y error de posición de hasta 15 m.
+No se promete cero exacto en integración numérica: primero se mide el contacto,
+y solo tras aceptarlo se aplica la condición de reposo sobre la superficie.
+La órbita se valida por perigeo mínimo de 160 km y apogeo máximo de 500 km.
+El ascenso superior usa dos encendidos: etapa 2 y etapa 3, con combustibles separados.
+La misión termina con éxito al cumplir órbita y recuperación; los fallos muestran su causa.
+La prueba corta de bloques inicia a 500 m y -30 m/s. No garantiza éxito en cualquier vuelo.
 
-### Opción 2: Servidor Local Nativo con PowerShell
-Abra PowerShell en la carpeta del proyecto y ejecute:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\servidor_local.ps1
-```
-Luego ingrese en su navegador a `http://127.0.0.1:8080/`.
+MODELOS Y VISUALES
+El taller mantiene sus nueve piezas y 27 miniaturas SVG.
+El vuelo carga etapa1_booster.gltf y etapa2_orbital.gltf; cohete_completo.gltf se carga
+como contenedor de referencia. Los modelos tienen su geometría embebida en el archivo.
+Se agregaron materiales con paneles generados localmente, patas, aletas, partículas,
+animación de los brazos de la torre y una barcaza visible en la zona de recuperación.
+La visualización amplía los vehículos para legibilidad y reduce las distancias: no es
+una representación a escala única de las distancias y tamaños reales.
+Las variantes de vuelo reutilizan mallas base con ajustes de diámetro y acabado;
+el refinamiento artístico individual de las 27 mallas está listado para el equipo.
 
----
+ENTREGABLES
+manifest.json
+Los seis módulos de data/lecciones.json
+Objetivos, rúbrica y esquema de telemetría dentro de data
+Traducciones en data/i18n
+Un wireframe: docs/wireframe.png
+Un mockup: docs/mockup.png
+Pendientes y responsables: docs/pendientes-responsables.txt
+Verificaciones: docs/verificacion.txt
 
-### Opción 3: Servidor Python
-```bash
-python servidor.py
-```
-
----
-
-## Características Principales del Prototipo 3D
-
-1. **Réplica Exacta de la Imagen de Referencia:**
-   - **Torre de Lanzamiento Roja (LUT - Launch Umbilical Tower):** 76 metros de celosía de acero roja, tuberías verticales criogénicas, grúa martillo superior verde oliva y brazos móviles de servicio abatibles (*Swing Arms* y *White Room*).
-   - **Plataforma Móvil (MLP):** Pedestales de acero con foso central de escape de llamas.
-   - **Saturn V en 9 Piezas Modulares:**
-     1. Base de Propulsión S-IC con 5 motores F-1 gigantes, 4 aletas exteriores y carenados con marcas rojas USA.
-     2. Fuselaje principal S-IC con patrón de giro en damero blanco y negro (*Roll Pattern*), canalizaciones y rótulo UNITED STATES.
-     3. Anillo inter-etapas 1-2 corrugado con retrocohetes (*ullage rockets*).
-     4. Etapa 2 (S-II) con 5 motores J-2 criogénicos.
-     5. Adaptador cónico de transición inter-etapas 2-3 con anillo de descompresión.
-     6. Etapa 3 (S-IVB) con motor J-2 de vacío y Anillo de Instrumentación (IU).
-     7. Adaptador Cónico SLA de 4 paneles para el Módulo Lunar.
-     8. Módulo de Servicio (SM) plateado pulido con tobera SPS y 4 bloques de propulsores RCS.
-     9. Módulo de Mando (CM) con escudo térmico y Torre de Celosía de Escape (LES) con motor y aguja aerodinámica.
-
-2. **Montaje 3D Interactivo por Arrastre (Drag-and-Drop 3D):**
-   - Haga clic sobre cualquier pieza y arrástrela verticalmente en el espacio 3D.
-   - **Encaje Magnético (Snap):** Al aproximar la pieza a menos de 3 metros de su posición, se acopla automáticamente con destello holográfico verde.
-   - Modo *"Desarmar (Arrastrar Piezas)"*: eleva y desordena las piezas para armar el cohete paso a paso.
-   - Botón *"Ensamblar Todo"*: monta el vehículo completo de inmediato.
-
-3. **Vista Explosionada (Despiece Progresivo):**
-   - Deslizador de rango (0% a 100%) para separar o unir gradualmente todas las piezas a lo largo del eje vertical.
-
-4. **Secuencia de Despegue Cinemática:**
-   - Botón *"¡Despegar!"*: retrae los brazos de la torre roja, enciende los 5 motores F-1 con pluma de fuego y humo volumétrico y eleva el cohete hacia la atmósfera siguiendo el ascenso con la cámara.
-
-5. **Cámaras de Inspección Rápida:**
-   - Botones para enfocar: Cohete Completo, Cápsula/Torre LES, Base de Motores F-1 o Torre LUT.
-
----
-
-## Estructura del Proyecto
-
-```text
-proyecto-cohete-orbital/
-├── package.json                   # Configuración npm y scripts de ejecución (RNF-09)
-├── index.html                     # Punto de entrada HTML5 nativo (RNF-01)
-├── BITACORA_TECNICA.md            # Bitácora cronológica y trazabilidad Kanban (RF-07, RNF-11)
-├── README.md                      # Manual técnico del proyecto
-├── servidor_local.ps1             # Servidor web local sin dependencias externas
-├── iniciar_simulador.bat          # Lanzador automático de un clic
-├── src/
-│   ├── main.js                    # Orquestador Vanilla JS con ES6 Modules (RNF-02)
-│   ├── simulation/
-│   │   ├── stages.js              # Parámetros físicos de Etapa 1 y Etapa 2
-│   │   └── rocketPhysics.js       # Ecuaciones orbitales, arrastre y perfiles de vuelo
-│   ├── rendering/
-│   │   ├── scene3D.js             # Entorno 3D, iluminación y cámara en Babylon.js (RNF-05)
-│   │   └── rocketModel.js         # Animación de separación de etapas y partículas
-│   ├── ui/
-│   │   ├── telemetryCharts.js     # Gráficos dinámicos en HTML5 Canvas 2D puro (RNF-07)
-│   │   ├── telemetryHUD.js        # Panel digital de telemetría a 60 FPS (RF-04)
-│   │   ├── controls.js            # Controles interactivos con SVG nativo (RF-06, RNF-08)
-│   │   └── bitacoraModal.js       # Ventana modal de la bitácora y tablero Kanban (RF-07)
-│   └── assets/
-│       ├── models/                # Modelos 3D exclusivamente en formato .gltf (RNF-06)
-│       │   ├── etapa1_booster.gltf
-│       │   ├── etapa2_orbital.gltf
-│       │   └── cohete_completo.gltf
-│       ├── icons/                 # Iconografía 100% vectorial SVG (RNF-08)
-│       │   ├── play.svg, pause.svg, reset.svg, rocket.svg, etc.
-│       └── styles/
-│           └── main.css           # Estilos visuales nativos CSS3 sin frameworks (RNF-01, RNF-04)
-├── dist/                          # Carpeta final de distribución lista para desplegar (RNF-10)
-│   ├── index.html
-│   └── src/ (activos, módulos y modelos empaquetados)
-└── tools/
-    ├── generate_models.ps1        # Generador C#/.NET de modelos glTF 2.0
-    ├── bundle.js                  # Empaquetador Node.js para /dist
-    └── build_dist.ps1             # Constructor de distribución en PowerShell
-```
-
----
-
-## Verificación de Requisitos
-
-- **RF-01 (Modelo 3D):** Renderizado en Babylon.js 9+ con iluminación direccional y sombras.
-- **RF-02 (2 Etapas Desacoplables):** Visualización ensamblada y separación en vuelo; la Etapa 1 realiza *Boostback*, *Entry Burn* y *Landing Burn* sobre la barcaza, mientras la Etapa 2 acelera hacia la órbita LEO.
-- **RF-03 (Cámara 3D):** Control orbital 360° con ratón/táctil, zoom, paneo y botones de enfoque rápido.
-- **RF-04 (Telemetría en Vivo):** Panel digital con altitud, velocidad, aceleración, propelente restante en toneladas y porcentaje, estado de motores, presión dinámica y elementos orbitales.
-- **RF-05 (Gráficos Dinámicos):** Trazado en tiempo real con la API nativa de HTML5 Canvas 2D en vista dividida 4x o gráficos individuales.
-- **RF-06 (Controles de Simulación):** Botones con iconografía vectorial `.svg` para Play, Pause, Reset, 1x/2x/5x, Separación y enfoque de cámara.
-- **RF-07 (Bitácora Técnica):** Módulo interactivo modal en la interfaz y archivo de bitácora detallada con decisiones cronológicas.
-- **RNF-01 a RNF-11:** Cumplimiento del 100% verificado contra la especificación oficial.
+COMPROBACIONES PARA DESARROLLO
+npm test: pruebas automáticas de catálogo, física y avance STEAM.
+npm run build: actualiza la caché offline y genera dist con código, datos y dependencias.
+La app puede ejecutarse sin instalar npm; los archivos de Babylon ya están incluidos.
