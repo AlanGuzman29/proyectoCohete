@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Base y motores, familia C">
+<title>Base y motores — C</title>
+<defs>
+<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#f4b45e"/><stop offset=".55" stop-color="#f4b45e"/><stop offset="1" stop-color="#60778e"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#f4b45e"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
+</defs>
+<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
+<g transform="translate(-16.199999999999996 0) scale(1.18 1)" stroke-linejoin="round"><path d="M63.5,35 L116.5,35 L122.5,73 Q90,81 57.5,73Z" fill="url(#body)"/><ellipse cx="90" cy="35" rx="26.5" ry="4" fill="url(#cap)"/><path d="M59 48L38 87L58 80Z M121 48L142 87L122 80Z" fill="url(#body)"/><path d="M62.48,73 L69.52,73 Q69.84,86.75 74.0,98 Q66,103 58.0,98 Q62.16,86.75 62.48,73Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="66" cy="98" rx="8.0" ry="3" fill="#14212e"/><path d="M78.48,73 L85.52,73 Q85.84,86.75 90.0,98 Q82,103 74.0,98 Q78.16,86.75 78.48,73Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="82" cy="98" rx="8.0" ry="3" fill="#14212e"/><path d="M94.48,73 L101.52,73 Q101.84,86.75 106.0,98 Q98,103 90.0,98 Q94.16,86.75 94.48,73Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="98" cy="98" rx="8.0" ry="3" fill="#14212e"/><path d="M110.48,73 L117.52,73 Q117.84,86.75 122.0,98 Q114,103 106.0,98 Q110.16,86.75 110.48,73Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="114" cy="98" rx="8.0" ry="3" fill="#14212e"/><path d="M66 48H114V56H66Z" fill="#1b2939"/></g>
+</svg>

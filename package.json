@@ -1,0 +1,26 @@
+{
+  "name": "simulacion-telemetria-cohete-orbital",
+  "version": "1.0.0",
+  "description": "Prototipo de Simulación y Telemetría de Cohete Orbital Reutilizable de 2 Etapas - Equipo 9",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite --open",
+    "build": "node tools/bundle.js",
+    "test": "node --test tools/test_modular.mjs"
+  },
+  "keywords": [
+    "cohete-orbital",
+    "telemetria",
+    "babylonjs",
+    "simulacion-3d",
+    "canvas-2d",
+    "gltf",
+    "equipo-9"
+  ],
+  "author": "Equipo 9 (Alan Guzmán, Hugo Montoya, Ángel Ornelas, Axel Martínez)",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

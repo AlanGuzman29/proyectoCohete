@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Adaptador entre etapas, familia A">
+<title>Adaptador entre etapas — A</title>
+<defs>
+<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#e5edf4"/><stop offset=".55" stop-color="#e5edf4"/><stop offset="1" stop-color="#60778e"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#e5edf4"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
+</defs>
+<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
+<g transform="translate(0 0) scale(1 1)" stroke-linejoin="round"><path d="M69.0,39 L111.0,39 L127.0,90 Q90,98 53.0,90Z" fill="url(#body)"/><ellipse cx="90" cy="39" rx="21.0" ry="4" fill="url(#cap)"/><path d="M55 85Q90 96 125 85V92Q90 103 55 92Z" fill="#203145"/><path d="M65 86V94" stroke="#98a8b8" stroke-width="1.4"/><path d="M74 86V94" stroke="#98a8b8" stroke-width="1.4"/><path d="M83 86V94" stroke="#98a8b8" stroke-width="1.4"/><path d="M92 86V94" stroke="#98a8b8" stroke-width="1.4"/><path d="M101 86V94" stroke="#98a8b8" stroke-width="1.4"/><path d="M110 86V94" stroke="#98a8b8" stroke-width="1.4"/></g>
+</svg>

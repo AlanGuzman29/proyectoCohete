@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Tanque de primera etapa, familia A">
+<title>Tanque de primera etapa — A</title>
+<defs>
+<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#e5edf4"/><stop offset=".55" stop-color="#e5edf4"/><stop offset="1" stop-color="#60778e"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#e5edf4"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
+</defs>
+<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
+<g transform="translate(0 0) scale(1 1)" stroke-linejoin="round"><rect x="64" y="24" width="52" height="88" fill="url(#body)"/><ellipse cx="90.0" cy="112" rx="26.0" ry="5" fill="url(#body)"/><ellipse cx="90.0" cy="24" rx="26.0" ry="5" fill="url(#cap)"/><path d="M64 29H77V53H64Z M90 29H103V53H90Z M77 88H90V111H77Z M103 88H116V111H103Z" fill="#172332"/><path d="M110 30V105" stroke="#a8b4bf" stroke-width="3"/><path d="M84 59V81" stroke="#e45651" stroke-width="4"/></g>
+</svg>

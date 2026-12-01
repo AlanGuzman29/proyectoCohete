@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Segunda etapa, familia C">
+<title>Segunda etapa — C</title>
+<defs>
+<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#f4b45e"/><stop offset=".55" stop-color="#f4b45e"/><stop offset="1" stop-color="#60778e"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#f4b45e"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
+</defs>
+<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
+<g transform="translate(-16.199999999999996 0) scale(1.18 1)" stroke-linejoin="round"><rect x="63" y="29" width="54" height="62" fill="url(#body)"/><ellipse cx="90.0" cy="91" rx="27.0" ry="5" fill="url(#body)"/><ellipse cx="90.0" cy="29" rx="27.0" ry="5" fill="url(#cap)"/><path d="M63 34H78V49H63Z M91 34H106V49H91Z" fill="#172332"/><path d="M65.92,92 L72.08,92 Q72.36,103.55 76.0,113 Q69,118 62.0,113 Q65.64,103.55 65.92,92Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="69" cy="113" rx="7.0" ry="3" fill="#14212e"/><path d="M79.92,92 L86.08,92 Q86.36,103.55 90.0,113 Q83,118 76.0,113 Q79.64,103.55 79.92,92Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="83" cy="113" rx="7.0" ry="3" fill="#14212e"/><path d="M93.92,92 L100.08,92 Q100.36,103.55 104.0,113 Q97,118 90.0,113 Q93.64,103.55 93.92,92Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="97" cy="113" rx="7.0" ry="3" fill="#14212e"/><path d="M107.92,92 L114.08,92 Q114.36,103.55 118.0,113 Q111,118 104.0,113 Q107.64,103.55 107.92,92Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="111" cy="113" rx="7.0" ry="3" fill="#14212e"/></g>
+</svg>

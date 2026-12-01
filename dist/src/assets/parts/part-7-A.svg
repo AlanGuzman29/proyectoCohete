@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Módulo de servicio, familia A">
+<title>Módulo de servicio — A</title>
+<defs>
+<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#e5edf4"/><stop offset=".55" stop-color="#e5edf4"/><stop offset="1" stop-color="#60778e"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#e5edf4"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
+</defs>
+<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
+<g transform="translate(0 0) scale(1 1)" stroke-linejoin="round"><rect x="64" y="39" width="52" height="53" fill="url(#body)"/><ellipse cx="90.0" cy="92" rx="26.0" ry="5" fill="url(#body)"/><ellipse cx="90.0" cy="39" rx="26.0" ry="5" fill="url(#cap)"/><path d="M68 47H79V82H68Z M96 47H105V82H96Z" fill="#f0f5f9" stroke="#93a5b7"/><path d="M54 56H63V66H54Z M117 56H126V66H117Z" fill="#9caebe"/><path d="M50 56H55M50 66H55M125 56H130M125 66H130" stroke="#f4f7fa" stroke-width="3"/><path d="M84.72,94 L95.28,94 Q95.76,107.2 102.0,118 Q90,123 78.0,118 Q84.24,107.2 84.72,94Z" fill="url(#metal)" stroke="#8c9dad" stroke-width=".8"/><ellipse cx="90" cy="118" rx="12.0" ry="3" fill="#14212e"/></g>
+</svg>
