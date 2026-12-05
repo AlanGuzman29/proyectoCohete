@@ -1,0 +1,66 @@
+PENDIENTES Y RESPONSABLES PROPUESTOS
+
+Asignación propuesta para revisión y validación; no confirma acuerdos previos del equipo.
+
+Orden sugerido: cerrar primero las validaciones P1 y después los refinamientos P2.
+El responsable coordina la tarea; la asignación requiere acuerdo del equipo.
+
+1. Integración de física, controles y telemetría
+Prioridad: P1
+Responsable: Alan Guzmán
+Estado: Implementado; revisión pendiente
+Para cerrarla: Ejecutar despegue, pausa, reinicio y separación sin errores.
+
+2. Validación de física 3D, órbita y aterrizaje
+Prioridad: P1
+Responsable: Alan Guzmán
+Estado: Validado automáticamente; revisión docente pendiente
+Para cerrarla: Revisar tolerancia de 0.15 m/s, fuerzas y supuestos del modelo.
+
+3. Pruebas del curso STEAM, objetivos y rúbrica
+Prioridad: P1
+Responsable: Hugo Montoya
+Estado: Implementado; pruebas con alumnos pendientes
+Para cerrarla: Completar las cinco fases y revisar que las preguntas sean apropiadas.
+
+4. Revisión de contenidos científicos y parámetros térmicos
+Prioridad: P1
+Responsable: Hugo Montoya
+Estado: Revisión pendiente
+Para cerrarla: Verificar teoría, unidades y límites didácticos con el profesor.
+
+5. Modelos glTF, acabados y animaciones
+Prioridad: P1
+Responsable: Ángel Ornelas
+Estado: Implementado; revisión visual pendiente
+Para cerrarla: Revisar mallas, patas, aletas, torre, fuego, humo y barcaza.
+
+6. Consistencia entre catálogo conceptual y modelo de vuelo
+Prioridad: P2
+Responsable: Ángel Ornelas
+Estado: Revisión pendiente
+Para cerrarla: Refinar la fidelidad visual de cada variante glTF; las miniaturas son ilustrativas.
+
+7. Pruebas de interfaz, teclado y pantallas pequeñas
+Prioridad: P1
+Responsable: Axel Martínez
+Estado: Implementado; pruebas manuales pendientes
+Para cerrarla: Probar Tab, diálogos, arrastre táctil y resolución de celular.
+
+8. Paquete sin internet y arranque en equipos del aula
+Prioridad: P1
+Responsable: Axel Martínez
+Estado: Implementado; validación en aula pendiente
+Para cerrarla: Desconectar red y ejecutar iniciar_simulador.bat en otro equipo.
+
+9. Revisión lingüística español e inglés
+Prioridad: P2
+Responsable: Hugo Montoya
+Estado: Revisión pendiente
+Para cerrarla: Revisar vocabulario técnico, textos dinámicos y accesibilidad.
+
+10. Entrega, wireframe, mockup y evidencias
+Prioridad: P2
+Responsable: Axel Martínez
+Estado: Preparado; revisión del equipo pendiente
+Para cerrarla: Entregar un wireframe y un mockup; exportar evidencia de una sesión.

@@ -1,0 +1,67 @@
+{
+  "titulo": "Libro 2 · Materiales, Aleaciones y Propulsores",
+  "paginas": [
+    {
+      "titulo": "Criterios de selección en estructuras espaciales",
+      "dimension": "Ciencia · Ciencia de Materiales",
+      "parrafos": [
+        "Cada kilogramo de masa estructural extra en la etapa superior reduce directamente la capacidad de carga útil en órbita. Por eso en ingeniería aeroespacial la métrica reina no es la resistencia bruta, sino la resistencia específica (límite elástico dividido entre densidad).",
+        "Además de ligereza, los materiales deben soportar gradientes extremos: desde 20 K del hidrógeno líquido en los tanques hasta más de 1000 K en la reentrada atmosférica o cerca de las toberas."
+      ],
+      "tabla": {
+        "columnas": ["Material", "Densidad (kg/m³)", "Límite elástico (MPa)", "Uso típico en Cohete STEAM"],
+        "filas": [
+          ["Aluminio-Litio 2195", "2700", "510", "Tanques Familia A y C (criogénico ligero)"],
+          ["Acero Inoxidable 304L", "7900", "290–580", "Fuselaje reutilizable Familia B (alta temp.)"],
+          ["Titanio Ti-6Al-4V", "4430", "880", "Aletas de rejilla e interetapas críticas"],
+          ["Inconel 718", "8190", "1035", "Cámaras de combustión y turbobombas"],
+          ["Compuesto CFRP Carbono", "1580", "900–1400", "Cofias, adaptadores #5 y patas de aterrizaje"]
+        ]
+      },
+      "pruebalo": [
+        { "texto": "Comparar resistencia en Estrés 3D", "ruta": "#/estres" }
+      ]
+    },
+    {
+      "titulo": "Comportamiento Criogénico vs Reentrada Térmica",
+      "dimension": "Ciencia · Termodinámica de Sólidos",
+      "parrafos": [
+        "Muchos aceros al carbono ordinarios se vuelven frágiles como el vidrio a 90 K (fragilización criogénica). En cambio, las aleaciones Aluminio-Litio 2195 y el acero austenítico 304L aumentan su tenacidad al enfriarse.",
+        "Durante el regreso de la Etapa 1, el calentamiento aerodinámico alcanza picos severos en la base del booster y en las aletas de rejilla, donde el titanio e Inconel mantienen rigidez sin requerir escudo ablativo grueso."
+      ],
+      "consejos": [
+        "Observa en la pantalla de Estrés Estructural cómo sube 'wallK' en #1 Motores y #3 Interetapa al cruzar Max-Q."
+      ]
+    },
+    {
+      "titulo": "Propulsores: KEROLOX, METLOX e HYDROLOX",
+      "dimension": "Matemáticas · Rendimiento Propulsivo",
+      "parrafos": [
+        "Elegir el par combustible + oxidante define el impulso específico (Isp), el tamaño del tanque y la complejidad criogénica del cohete."
+      ],
+      "tabla": {
+        "columnas": ["Propulsor", "Temp. comb. / criogenia", "Isp S1 / Vacío (s)", "Ventaja clave / Riesgo"],
+        "filas": [
+          ["KEROLOX (RP-1 + LOX)", "RP-1 290 K · LOX 90 K", "295 / 348", "Alta densidad, compacto; genera hollín en turbobomba"],
+          ["METLOX (CH4 + LOX)", "CH4 111 K · LOX 90 K", "330 / 378", "Quema limpia, ideal reutilización en Familia B"],
+          ["HYDROLOX (H2 + LOX)", "H2 20 K · LOX 90 K", "390 / 452", "Máximo Isp del simulador; tanques enormes y fugas difíciles"]
+        ]
+      },
+      "pregunta": "Si HYDROLOX tiene Isp 452 s y KEROLOX 348 s en vacío, ¿por qué los boosters de primera etapa suelen preferir RP-1 o metano?",
+      "pruebalo": [
+        { "texto": "Probar los 3 combustibles", "ruta": "#/ensamblaje" }
+      ]
+    },
+    {
+      "titulo": "Fallo por Sobrepresión, Desgaste y Bus 28V",
+      "dimension": "Ingeniería · Modos de Falla",
+      "parrafos": [
+        "Los tanques presurizados trabajan bajo tensión circunferencial (esfuerzo de membrana). Si las válvulas de alivio fallan o el propelente hierve por incompatibilidad térmica, la presión sube por encima de 65 bar y rompe la costura longitudinal.",
+        "En paralelo, un cortocircuito en el bus eléctrico de 28 V reduce el control de válvulas y enfriamiento regenerativo, acelerando la sobrecarga térmica."
+      ],
+      "pruebalo": [
+        { "texto": "Inyectar fallos controlados en Sandbox", "ruta": "#/pruebas" }
+      ]
+    }
+  ]
+}

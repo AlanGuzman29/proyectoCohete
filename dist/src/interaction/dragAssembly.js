@@ -5,6 +5,7 @@
  * Proyecto: Simulación y Ensamblaje 3D de Cohete Orbital (Equipo 9)
  */
 
+import { t } from '../ui/i18n.js';
 export class DragAssemblyController {
   constructor(scene, saturnModel, launchTower, onProgressCallback) {
     this.scene = scene;
@@ -46,7 +47,7 @@ export class DragAssemblyController {
     this.dragPlane = plane;
 
     this.scene.onPointerObservable.add((pointerInfo) => {
-      if (this.isLaunching) return;
+      if (this.isLaunching || this.educationLocked) return;
 
       switch (pointerInfo.type) {
         case BABYLON.PointerEventTypes.POINTERDOWN:
@@ -209,7 +210,7 @@ export class DragAssemblyController {
     const slider = document.getElementById('exploded-slider');
     if (slider) {
       slider.addEventListener('input', (e) => {
-        if (this.isLaunching) return;
+        if (this.isLaunching || this.educationLocked) return;
         const val = parseFloat(e.target.value) / 100.0;
         this.saturn.setExplosionProgress(val);
         this.updateProgress();
@@ -225,7 +226,8 @@ export class DragAssemblyController {
     const btnDisassemble = document.getElementById('btn-disassemble-manual');
     if (btnDisassemble) {
       btnDisassemble.addEventListener('click', () => {
-        if (this.isLaunching) return;
+        if (this.isLaunching || this.educationLocked) return;
+        if (!window.confirm(t('confirm.disassemble'))) return;
         this.saturn.disassembleForManualAssembly();
         this.updateProgress();
         if (slider) slider.value = 50;
@@ -237,7 +239,7 @@ export class DragAssemblyController {
     const btnAssembleAll = document.getElementById('btn-assemble-all');
     if (btnAssembleAll) {
       btnAssembleAll.addEventListener('click', () => {
-        if (this.isLaunching) return;
+        if (this.isLaunching || this.educationLocked) return;
         this.saturn.assembleAllInstantly();
         this.updateProgress();
         if (slider) slider.value = 0;
@@ -259,6 +261,7 @@ export class DragAssemblyController {
   }
 
   startLaunchSequence() {
+    if (this.onLaunch) return this.onLaunch();
     if (this.isLaunching) return;
     if (this.saturn.getAssembledCount() !== this.saturn.parts.length) return;
     const issues = this.getLaunchIssues ? this.getLaunchIssues() : [];

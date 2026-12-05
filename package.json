@@ -1,13 +1,13 @@
 {
   "name": "simulacion-telemetria-cohete-orbital",
-  "version": "1.0.0",
-  "description": "Prototipo de Simulación y Telemetría de Cohete Orbital Reutilizable de 2 Etapas - Equipo 9",
+  "version": "2.0.0",
+  "description": "Laboratorio STEAM con taller modular, vuelo 3D educativo, telemetría y evaluación.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "start": "vite --open",
-    "build": "node tools/bundle.js",
-    "test": "node --test tools/test_modular.mjs"
+    "build": "node tools/build.js",
+    "test": "node --test tools/test_modular.mjs tools/test_steam.mjs tools/test_sandbox.mjs tools/test_nautilus_ui.mjs"
   },
   "keywords": [
     "cohete-orbital",

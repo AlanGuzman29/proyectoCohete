@@ -1,0 +1,75 @@
+{
+  "note": "Asignación propuesta para revisión y validación; no confirma acuerdos previos del equipo.",
+  "tasks": [
+    {
+      "priority": "P1",
+      "task": "Integración de física, controles y telemetría",
+      "owner": "Alan Guzmán",
+      "status": "Implementado; revisión pendiente",
+      "acceptance": "Ejecutar despegue, pausa, reinicio y separación sin errores."
+    },
+    {
+      "priority": "P1",
+      "task": "Validación de física 3D, órbita y aterrizaje",
+      "owner": "Alan Guzmán",
+      "status": "Validado automáticamente; revisión docente pendiente",
+      "acceptance": "Revisar tolerancia de 0.15 m/s, fuerzas y supuestos del modelo."
+    },
+    {
+      "priority": "P1",
+      "task": "Pruebas del curso STEAM, objetivos y rúbrica",
+      "owner": "Hugo Montoya",
+      "status": "Implementado; pruebas con alumnos pendientes",
+      "acceptance": "Completar las cinco fases y revisar que las preguntas sean apropiadas."
+    },
+    {
+      "priority": "P1",
+      "task": "Revisión de contenidos científicos y parámetros térmicos",
+      "owner": "Hugo Montoya",
+      "status": "Revisión pendiente",
+      "acceptance": "Verificar teoría, unidades y límites didácticos con el profesor."
+    },
+    {
+      "priority": "P1",
+      "task": "Modelos glTF, acabados y animaciones",
+      "owner": "Ángel Ornelas",
+      "status": "Implementado; revisión visual pendiente",
+      "acceptance": "Revisar mallas, patas, aletas, torre, fuego, humo y barcaza."
+    },
+    {
+      "priority": "P2",
+      "task": "Consistencia entre catálogo conceptual y modelo de vuelo",
+      "owner": "Ángel Ornelas",
+      "status": "Revisión pendiente",
+      "acceptance": "Refinar la fidelidad visual de cada variante glTF; las miniaturas son ilustrativas."
+    },
+    {
+      "priority": "P1",
+      "task": "Pruebas de interfaz, teclado y pantallas pequeñas",
+      "owner": "Axel Martínez",
+      "status": "Implementado; pruebas manuales pendientes",
+      "acceptance": "Probar Tab, diálogos, arrastre táctil y resolución de celular."
+    },
+    {
+      "priority": "P1",
+      "task": "Paquete sin internet y arranque en equipos del aula",
+      "owner": "Axel Martínez",
+      "status": "Implementado; validación en aula pendiente",
+      "acceptance": "Desconectar red y ejecutar iniciar_simulador.bat en otro equipo."
+    },
+    {
+      "priority": "P2",
+      "task": "Revisión lingüística español e inglés",
+      "owner": "Hugo Montoya",
+      "status": "Revisión pendiente",
+      "acceptance": "Revisar vocabulario técnico, textos dinámicos y accesibilidad."
+    },
+    {
+      "priority": "P2",
+      "task": "Entrega, wireframe, mockup y evidencias",
+      "owner": "Axel Martínez",
+      "status": "Preparado; revisión del equipo pendiente",
+      "acceptance": "Entregar un wireframe y un mockup; exportar evidencia de una sesión."
+    }
+  ]
+}

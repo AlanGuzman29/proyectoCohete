@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "maxScore": 100,
+  "criteria": [
+    {
+      "objective": "M1",
+      "phase": "M",
+      "weight": 20,
+      "levels": [
+        {
+          "level": 0,
+          "label": {
+            "es": "Sin evidencia",
+            "en": "No evidence"
+          },
+          "fraction": 0
+        },
+        {
+          "level": 1,
+          "label": {
+            "es": "Teoría aprobada",
+            "en": "Theory passed"
+          },
+          "fraction": 0.4
+        },
+        {
+          "level": 2,
+          "label": {
+            "es": "Práctica comprobada",
+            "en": "Practice verified"
+          },
+          "fraction": 0.7
+        },
+        {
+          "level": 3,
+          "label": {
+            "es": "Práctica y teoría aprobadas",
+            "en": "Practice and theory passed"
+          },
+          "fraction": 1
+        }
+      ]
+    },
+    {
+      "objective": "S1",
+      "phase": "S",
+      "weight": 20,
+      "levels": [
+        {
+          "level": 0,
+          "label": {
+            "es": "Sin evidencia",
+            "en": "No evidence"
+          },
+          "fraction": 0
+        },
+        {
+          "level": 1,
+          "label": {
+            "es": "Teoría aprobada",
+            "en": "Theory passed"
+          },
+          "fraction": 0.4
+        },
+        {
+          "level": 2,
+          "label": {
+            "es": "Práctica comprobada",
+            "en": "Practice verified"
+          },
+          "fraction": 0.7
+        },
+        {
+          "level": 3,
+          "label": {
+            "es": "Práctica y teoría aprobadas",
+            "en": "Practice and theory passed"
+          },
+          "fraction": 1
+        }
+      ]
+    },
+    {
+      "objective": "E1",
+      "phase": "E",
+      "weight": 20,
+      "levels": [
+        {
+          "level": 0,
+          "label": {
+            "es": "Sin evidencia",
+            "en": "No evidence"
+          },
+          "fraction": 0
+        },
+        {
+          "level": 1,
+          "label": {
+            "es": "Teoría aprobada",
+            "en": "Theory passed"
+          },
+          "fraction": 0.4
+        },
+        {
+          "level": 2,
+          "label": {
+            "es": "Práctica comprobada",
+            "en": "Practice verified"
+          },
+          "fraction": 0.7
+        },
+        {
+          "level": 3,
+          "label": {
+            "es": "Práctica y teoría aprobadas",
+            "en": "Practice and theory passed"
+          },
+          "fraction": 1
+        }
+      ]
+    },
+    {
+      "objective": "T1",
+      "phase": "T",
+      "weight": 25,
+      "levels": [
+        {
+          "level": 0,
+          "label": {
+            "es": "Sin evidencia",
+            "en": "No evidence"
+          },
+          "fraction": 0
+        },
+        {
+          "level": 1,
+          "label": {
+            "es": "Teoría aprobada",
+            "en": "Theory passed"
+          },
+          "fraction": 0.4
+        },
+        {
+          "level": 2,
+          "label": {
+            "es": "Práctica comprobada",
+            "en": "Practice verified"
+          },
+          "fraction": 0.7
+        },
+        {
+          "level": 3,
+          "label": {
+            "es": "Práctica y teoría aprobadas",
+            "en": "Practice and theory passed"
+          },
+          "fraction": 1
+        }
+      ]
+    },
+    {
+      "objective": "A1",
+      "phase": "A",
+      "weight": 15,
+      "levels": [
+        {
+          "level": 0,
+          "label": {
+            "es": "Sin evidencia",
+            "en": "No evidence"
+          },
+          "fraction": 0
+        },
+        {
+          "level": 1,
+          "label": {
+            "es": "Teoría aprobada",
+            "en": "Theory passed"
+          },
+          "fraction": 0.4
+        },
+        {
+          "level": 2,
+          "label": {
+            "es": "Práctica comprobada",
+            "en": "Practice verified"
+          },
+          "fraction": 0.7
+        },
+        {
+          "level": 3,
+          "label": {
+            "es": "Práctica y teoría aprobadas",
+            "en": "Practice and theory passed"
+          },
+          "fraction": 1
+        }
+      ]
+    }
+  ]
+}

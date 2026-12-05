@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const walk=dir=>fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]);
+const files=['./','index.html','proyectos.html','manifest.json',...walk('src'),...walk('data'),...walk('docs')];
+const hash=crypto.createHash('sha256');files.filter(f=>f!=='./').forEach(f=>hash.update(fs.readFileSync(path.join(root,f))));
+const name=`cohete-steam-${hash.digest('hex').slice(0,12)}`;
+fs.writeFileSync(path.join(root,'sw.js'),`const CACHE=${JSON.stringify(name)},FILES=${JSON.stringify(files)};
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('cohete-steam-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>{try{const r=await fetch(e.request);if(r&&r.ok)c.put(e.request,r.clone());return r;}catch{return c.match(e.request);}}));});
+`);
+console.log(`Offline: ${files.length} recursos; ${name}`);

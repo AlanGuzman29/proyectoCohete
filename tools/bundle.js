@@ -44,5 +44,10 @@ fs.writeFileSync(path.join(distDir, 'index.html'), indexHtml, 'utf-8');
 
 // 3. Copiar src completa (módulos ES6, modelos glTF, iconos SVG, estilos CSS)
 copyDirRecursive(path.join(rootDir, 'src'), path.join(distDir, 'src'));
+copyDirRecursive(path.join(rootDir, 'data'), path.join(distDir, 'data'));
+copyDirRecursive(path.join(rootDir, 'docs'), path.join(distDir, 'docs'));
+for (const name of ['manifest.json', 'sw.js', 'proyectos.html']) {
+  if (fs.existsSync(path.join(rootDir,name))) fs.copyFileSync(path.join(rootDir,name),path.join(distDir,name));
+}
 
 console.log("✓ Entregable de distribución generado exitosamente en /dist");

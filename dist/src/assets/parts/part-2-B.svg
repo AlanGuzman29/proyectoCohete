@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Anillo de separación, familia B">
-<title>Anillo de separación — B</title>
-<defs>
-<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#55c9e8"/><stop offset=".55" stop-color="#55c9e8"/><stop offset="1" stop-color="#60778e"/></linearGradient>
-<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#55c9e8"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
-</defs>
-<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
-<g transform="translate(14.400000000000002 0) scale(0.84 1)" stroke-linejoin="round"><rect x="54" y="49" width="72" height="34" fill="url(#body)"/><ellipse cx="90.0" cy="83" rx="36.0" ry="5" fill="url(#body)"/><ellipse cx="90.0" cy="49" rx="36.0" ry="5" fill="url(#cap)"/><path d="M58 54V81" stroke="#62778c" stroke-width="2"/><path d="M63 54V81" stroke="#62778c" stroke-width="2"/><path d="M68 54V81" stroke="#62778c" stroke-width="2"/><path d="M73 54V81" stroke="#62778c" stroke-width="2"/><path d="M78 54V81" stroke="#62778c" stroke-width="2"/><path d="M83 54V81" stroke="#62778c" stroke-width="2"/><path d="M88 54V81" stroke="#62778c" stroke-width="2"/><path d="M93 54V81" stroke="#62778c" stroke-width="2"/><path d="M98 54V81" stroke="#62778c" stroke-width="2"/><path d="M103 54V81" stroke="#62778c" stroke-width="2"/><path d="M108 54V81" stroke="#62778c" stroke-width="2"/><path d="M113 54V81" stroke="#62778c" stroke-width="2"/><path d="M118 54V81" stroke="#62778c" stroke-width="2"/><path d="M123 54V81" stroke="#62778c" stroke-width="2"/><path d="M54 49H126V56H54Z" fill="#eaf1f8"/><path d="M53 63L47 62V75H53 M127 63L133 62V75H127" fill="#eaf1f8"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Anillo Hot-Staging calado, familia B">
+<title>Anillo Hot-Staging — B</title>
+<ellipse cx="90" cy="126" rx="40" ry="5" fill="#000" opacity=".25"/>
+<rect x="58" y="46" width="64" height="9" rx="3" fill="#55c9e8"/>
+<rect x="58" y="82" width="64" height="9" rx="3" fill="#172234"/>
+<path d="M64 55V82 M74 55V82 M85 55V82 M95 55V82 M106 55V82 M116 55V82" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<line x1="60" y1="51" x2="120" y2="51" stroke="#22d3ee" stroke-width="2"/>
 </svg>

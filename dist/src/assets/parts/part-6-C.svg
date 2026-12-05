@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Cofia de carga, familia C">
-<title>Cofia de carga — C</title>
-<defs>
-<linearGradient id="body"><stop stop-color="#6e8499"/><stop offset=".26" stop-color="#f4b45e"/><stop offset=".55" stop-color="#f4b45e"/><stop offset="1" stop-color="#60778e"/></linearGradient>
-<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eff7ff"/><stop offset="1" stop-color="#f4b45e"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#273a4e"/><stop offset=".45" stop-color="#b6c6d5"/><stop offset="1" stop-color="#30455a"/></linearGradient>
-</defs>
-<ellipse cx="90" cy="129" rx="45" ry="5" fill="#000" opacity=".22"/>
-<g transform="translate(-16.199999999999996 0) scale(1.18 1)" stroke-linejoin="round"><path d="M70.0,30 L110.0,30 L119.5,105 Q90,113 60.5,105Z" fill="url(#body)"/><ellipse cx="90" cy="30" rx="20.0" ry="4" fill="url(#cap)"/><path d="M78 34L72 105M102 34L108 105M90 34V109" stroke="#657486" stroke-width="1.6"/><path d="M62 103Q90 113 118 103" fill="none" stroke="#bac7d2" stroke-width="3"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" role="img" aria-label="Cofia Hammerhead pesada, familia C">
+<title>Cofia de carga pesada Hammerhead — C</title>
+<ellipse cx="90" cy="128" rx="46" ry="5" fill="#000" opacity=".24"/>
+<path d="M66 108 L52 84 V34 H128 V84 L114 108 Z" fill="#f4b45e" stroke="#7c2d12" stroke-width="1.4"/>
+<rect x="52" y="80" width="76" height="10" fill="#f8fafc"/>
+<ellipse cx="90" cy="34" rx="38" ry="5" fill="#fde68a"/>
 </svg>

@@ -1,0 +1,81 @@
+{
+  "name": "Cohete STEAM · AETHER",
+  "short_name": "Cohete STEAM",
+  "version": "3.0.0",
+  "slug": "cohete-steam",
+  "proyecto_id": "cohete-steam",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07192a",
+  "theme_color": "#0e9ec0",
+  "cover": "./src/assets/images/cohete-portada.svg",
+  "portada": "./src/assets/images/cohete-portada.svg",
+  "descripcion": "Simulador educativo 3D de cohete orbital reutilizable con ensamblaje modular, estrés estructural SVG, vuelos orbitales y lunares, telemetría Canvas 2D y ruta STEAM.",
+  "description": "Taller modular y simulación educativa 3D de lanzamiento, órbita, sobrevuelo lunar y recuperación reutilizable en barcaza.",
+  "autores": [
+    {
+      "nombre": "Ángel Emmanuel Ornelas Vázquez",
+      "rol": "Product Manager #1 · Arquitectura, Kanban y QA"
+    },
+    {
+      "nombre": "Axel Joakim Martínez Castro",
+      "rol": "Project Manager #2 · Dinámica Orbital 3DOF y Retorno"
+    },
+    {
+      "nombre": "Hugo Alberto Montoya Guerrero",
+      "rol": "Project Manager #3 · Interfaz, Gráficas Canvas 2D y Curso STEAM"
+    },
+    {
+      "nombre": "Alan Enrique Guzmán Velázquez",
+      "rol": "Project Manager #4 · Motor 3D Babylon.js, glTF y Sandbox"
+    }
+  ],
+  "engine": {
+    "name": "babylon.js",
+    "minVersion": "9.0.0",
+    "minMajor": 9,
+    "vendored": "9.35.0",
+    "path": "src/vendor/babylon.js"
+  },
+  "catalogo": {
+    "activo": true,
+    "orden": 1,
+    "categoria": "Ingeniería aeroespacial",
+    "nivel": "Secundaria / Bachillerato / Universidad",
+    "duracionHoras": 14
+  },
+  "icons": [
+    {
+      "src": "./src/assets/icons/rocket.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "objectives": [
+    "M1",
+    "S1",
+    "E1",
+    "T1",
+    "A1"
+  ],
+  "steam_mapping": {
+    "M": "Calcular Δv (Tsiolkovsky) y TWR",
+    "S": "Experimentar con toberas, criogenia y Max-Q",
+    "E": "Construir con 9 piezas / 27 variantes y validar",
+    "T": "Programar por bloques el guiado del aterrizaje",
+    "A": "Comunicar acabado visual, pluma y resultados"
+  },
+  "data": {
+    "bookParts": "data/books/libro-piezas.json",
+    "bookMaterials": "data/books/libro-materiales.json",
+    "bookScience": "data/books/libro-ciencia.json",
+    "lessons": "data/lecciones.json",
+    "objectives": "data/objectives.json",
+    "rubrics": "data/rubrics.json",
+    "tasks": "data/tasks.json",
+    "telemetrySchema": "data/telemetry.schema.json",
+    "i18n": "data/i18n/es.json"
+  },
+  "model": "Educativo 3DOF; no certificado para diseñar vehículos reales"
+}

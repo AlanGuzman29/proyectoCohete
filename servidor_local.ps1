@@ -4,7 +4,7 @@
 
 param(
     [int]$Port = 8080,
-    [string]$RootFolder = "C:\Users\joaki\.gemini\antigravity\scratch\proyecto-cohete-orbital"
+    [string]$RootFolder = $PSScriptRoot
 )
 
 $listener = New-Object System.Net.HttpListener
@@ -39,34 +39,40 @@ try {
         $context = $listener.GetContext()
         $request = $context.Request
         $response = $context.Response
+        try {
+            $urlPath = $request.Url.LocalPath.TrimStart('/')
+            if ([string]::IsNullOrWhiteSpace($urlPath)) {
+                $urlPath = "index.html"
+            }
 
-        $urlPath = $request.Url.LocalPath.TrimStart('/')
-        if ([string]::IsNullOrWhiteSpace($urlPath)) {
-            $urlPath = "index.html"
+            $rootResolved = [System.IO.Path]::GetFullPath($RootFolder).TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+            $filePath = [System.IO.Path]::GetFullPath((Join-Path $RootFolder ($urlPath.Replace('/', [System.IO.Path]::DirectorySeparatorChar))))
+
+            if (-not $filePath.StartsWith($rootResolved, [System.StringComparison]::OrdinalIgnoreCase)) {
+                $response.StatusCode = 403
+            } elseif (Test-Path $filePath -PathType Leaf) {
+                $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
+                $mime = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
+
+                $response.StatusCode = 200
+                $response.ContentType = $mime
+                $response.AddHeader("Access-Control-Allow-Origin", "*")
+                $response.AddHeader("Cache-Control", "no-cache, no-store, must-revalidate")
+
+                $bytes = [System.IO.File]::ReadAllBytes($filePath)
+                $response.ContentLength64 = $bytes.Length
+                $response.OutputStream.Write($bytes, 0, $bytes.Length)
+            } else {
+                $response.StatusCode = 404
+                $errBytes = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: $urlPath")
+                $response.ContentLength64 = $errBytes.Length
+                $response.OutputStream.Write($errBytes, 0, $errBytes.Length)
+            }
+        } catch {
+            # Ignorar desconexiones abruptas del cliente para mantener el servidor activo
+        } finally {
+            try { $response.Close() } catch {}
         }
-
-        # Normalizar separadores
-        $filePath = Join-Path $RootFolder ($urlPath.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
-
-        if (Test-Path $filePath -PathType Leaf) {
-            $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
-            $mime = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
-
-            $response.ContentType = $mime
-            # Headers CORS para recursos locales
-            $response.AddHeader("Access-Control-Allow-Origin", "*")
-            $response.AddHeader("Cache-Control", "no-cache, no-store, must-revalidate")
-
-            $bytes = [System.IO.File]::ReadAllBytes($filePath)
-            $response.ContentLength64 = $bytes.Length
-            $response.OutputStream.Write($bytes, 0, $bytes.Length)
-            $response.StatusCode = 200
-        } else {
-            $response.StatusCode = 404
-            $errBytes = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: $urlPath")
-            $response.OutputStream.Write($errBytes, 0, $errBytes.Length)
-        }
-        $response.Close()
     }
 }
 finally {

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cohete-steam:telemetry:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "timeS",
+    "stage1",
+    "upper",
+    "dynamicPressurePa",
+    "maxQPa",
+    "result"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "timeS": {
+      "type": "number",
+      "minimum": 0
+    },
+    "stage1": {
+      "$ref": "#/$defs/body"
+    },
+    "upper": {
+      "$ref": "#/$defs/body"
+    },
+    "dynamicPressurePa": {
+      "type": "number",
+      "minimum": 0
+    },
+    "maxQPa": {
+      "type": "number",
+      "minimum": 0
+    },
+    "result": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "time": {
+          "type": "number"
+        },
+        "touchdown": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "success",
+        "reason",
+        "time"
+      ]
+    }
+  },
+  "$defs": {
+    "vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "velocity",
+        "fuelKg",
+        "thrustN",
+        "wallK",
+        "phase"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "velocity": {
+          "$ref": "#/$defs/vector"
+        },
+        "fuelKg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thrustN": {
+          "type": "number",
+          "minimum": 0
+        },
+        "wallK": {
+          "type": "number",
+          "minimum": 0
+        },
+        "phase": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

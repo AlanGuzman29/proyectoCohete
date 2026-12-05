@@ -1,98 +1,258 @@
-/**
- * Punto de entrada principal - Simulador y Ensamblador 3D de Cohete Orbital
- * Recrea fielmente el cohete multietapa Saturn V / Apolo junto a la torre roja (LUT).
- * Permite arrastrar piezas interactivamente en 3D para montarlo y ver despiece completo.
- * Proyecto: Simulación y Ensamblaje 3D de Cohete Orbital (Equipo 9)
- */
+// Punto de entrada AETHER · Simulador de Cohete Orbital Reutilizable (patrón multipantalla NAUTILUS v14).
+import { Router } from './nautilus/Router.js';
+import { iconoNav } from './nautilus/NavIcons.js';
+import { precargar } from './nautilus/Icons.js';
+import { AetherAppBridge } from './nautilus/appBridge.js';
+import { HomeScreen } from './nautilus/screens/HomeScreen.js';
+import { AssemblyScreen } from './nautilus/screens/AssemblyScreen.js';
+import { TrialsScreen } from './nautilus/screens/TrialsScreen.js';
+import { StressScreen } from './nautilus/screens/StressScreen.js';
+import { ResultsScreen } from './nautilus/screens/ResultsScreen.js';
+import { BooksScreen } from './nautilus/screens/BooksScreen.js';
+import { LibraryScreen } from './nautilus/screens/LibraryScreen.js';
+import { RouteScreen } from './nautilus/screens/RouteScreen.js';
+import { ProjectScreen } from './nautilus/screens/ProjectScreen.js';
+import { BitacoraScreen } from './nautilus/screens/BitacoraScreen.js';
+import { SettingsScreen } from './nautilus/screens/SettingsScreen.js';
 
-import { Scene3DManager } from './rendering/scene3D.js';
-import { LaunchTowerManager } from './rendering/launchTower.js';
-import { SaturnRocketModel } from './rendering/saturnModel.js';
-import { DragAssemblyController } from './interaction/dragAssembly.js';
-import { PartsMenu } from './ui/partsMenu.js';
-import { ModularWorkshop } from './ui/modularWorkshop.js';
+const SECCIONES_NAV = [
+  ['NAVEGACIÓN', [['inicio', 'Inicio', 'nav.inicio']]],
+  ['SIMULADOR', [
+    ['ensamblaje', 'Ensamblaje 3D', 'nav.ensamblaje'],
+    ['pruebas', 'Pruebas y simulación', 'nav.pruebas'],
+    ['estres', 'Estrés estructural', 'nav.estres'],
+    ['resultados', 'Resultados', 'nav.resultados'],
+    ['libros', 'Libros', 'nav.libros']
+  ]],
+  ['APRENDIZAJE', [
+    ['biblioteca', 'Biblioteca STEAM', 'nav.biblioteca'],
+    ['ruta', 'Ruta STEAM', 'nav.ruta'],
+    ['proyecto', 'Proyecto STEAM', 'nav.proyecto'],
+    ['bitacora', 'Bitácora', 'nav.bitacora']
+  ]],
+  ['SISTEMA', [['configuracion', 'Configuración', 'nav.config']]]
+];
 
-class RocketAssemblyApp {
-  constructor() {
-    console.log("Iniciando Simulador y Ensamblador 3D de Cohete...");
+const TITULOS = {
+  inicio: ['CENTRO ESPACIAL AETHER', 'Inicio'],
+  ensamblaje: ['SIMULADOR · PASO 1', 'Ensamblaje 3D del Cohete'],
+  pruebas: ['SIMULADOR · PASO 2', 'Pruebas Orbitales y Pilotaje'],
+  estres: ['ANÁLISIS ESTRUCTURAL', 'Estrés Longitudinal y Térmico'],
+  resultados: ['SIMULADOR · PASO 3', 'Resultados y Gráficas Canvas 2D'],
+  libros: ['DOCUMENTACIÓN TÉCNICA', 'Libros Aeroespaciales'],
+  biblioteca: ['APRENDIZAJE', 'Biblioteca de Módulos STEAM'],
+  ruta: ['APRENDIZAJE', 'Ruta STEAM Secuencial'],
+  proyecto: ['EQUIPO 9', 'Proyecto Cohete Orbital'],
+  bitacora: ['REGISTRO', 'Bitácora de Ingeniería y Equipo'],
+  configuracion: ['SISTEMA', 'Configuración de Simulación']
+};
 
-    const renderCanvas = document.getElementById('renderCanvas');
-    this.sceneManager = new Scene3DManager(renderCanvas);
+const PASO_RUTA = { ensamblaje: 1, pruebas: 2, resultados: 3 };
 
-    // Esperar a que la escena de Babylon.js esté lista
-    const initTimer = setInterval(() => {
-      if (this.sceneManager.scene && window.BABYLON) {
-        clearInterval(initTimer);
-        this.setupScene();
-      }
-    }, 80);
-  }
-
-  setupScene() {
-    const scene = this.sceneManager.scene;
-
-    // 1. Construir la Torre de Lanzamiento Roja (LUT) y Plataforma de la foto
-    this.tower = new LaunchTowerManager(scene);
-
-    // 2. Construir el Cohete Multietapa en 9 piezas realistas
-    this.saturn = new SaturnRocketModel(scene);
-
-    // 3. Controlador de arrastre 3D y encaje magnético
-    this.controller = new DragAssemblyController(
-      scene,
-      this.saturn,
-      this.tower,
-      (assembled, total) => {
-        const pct = (assembled / total) * 100;
-        const bar = document.getElementById('assembly-progress-bar');
-        if (bar) bar.style.width = `${pct}%`;
-      }
-    );
-
-    this.partsMenu = new PartsMenu(this.controller);
-    this.workshop = new ModularWorkshop(this.controller, this.partsMenu);
-
-    // 4. Configuración inicial de cámara apuntando a la nave completa
-    if (this.sceneManager.camera) {
-      this.sceneManager.camera.setTarget(new BABYLON.Vector3(0, 38, 0));
-      this.sceneManager.camera.radius = 95;
-      this.sceneManager.camera.alpha = Math.PI / 2.3;
-      this.sceneManager.camera.beta = Math.PI / 2.6;
+function renderSidebar(router, app) {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  nav.innerHTML = '';
+  for (const [sec, items] of SECCIONES_NAV) {
+    const lbl = document.createElement('div');
+    lbl.className = 'nx-nav-label';
+    lbl.textContent = sec;
+    nav.append(lbl);
+    for (const [id, fallback, key] of items) {
+      const a = document.createElement('a');
+      a.href = `#/${id}`;
+      a.dataset.ruta = id;
+      a.innerHTML = `${iconoNav(id)}<span>${app.t(key, fallback)}</span>`;
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 900) {
+          document.getElementById('app')?.classList.add('sidebar-oculto');
+        }
+        document.getElementById('app')?.classList.remove('menu-inmersivo-abierto');
+      });
+      nav.append(a);
     }
-
-    // 5. Botones de Presets de Cámara
-    this.bindCameraPresets();
-  }
-
-  bindCameraPresets() {
-    const presets = [
-      { id: 'cam-full', target: new BABYLON.Vector3(0, 38, 0), radius: 95, beta: Math.PI / 2.6 },
-      { id: 'cam-capsule', target: new BABYLON.Vector3(0, 72, 0), radius: 30, beta: Math.PI / 2.5 },
-      { id: 'cam-engines', target: new BABYLON.Vector3(0, 5, 0), radius: 35, beta: Math.PI / 2.3 },
-      { id: 'cam-tower', target: new BABYLON.Vector3(-12, 45, 0), radius: 75, beta: Math.PI / 2.7 }
-    ];
-
-    presets.forEach(p => {
-      const btn = document.getElementById(p.id);
-      if (btn) {
-        btn.addEventListener('click', () => {
-          presets.forEach(x => {
-            const b = document.getElementById(x.id);
-            if (b) b.classList.remove('active');
-          });
-          btn.classList.add('active');
-
-          if (this.sceneManager.camera) {
-            BABYLON.Animation.CreateAndStartAnimation("CamTarg", this.sceneManager.camera, "target", 30, 25, this.sceneManager.camera.target, p.target, BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT);
-            BABYLON.Animation.CreateAndStartAnimation("CamRad", this.sceneManager.camera, "radius", 30, 25, this.sceneManager.camera.radius, p.radius, BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT);
-            BABYLON.Animation.CreateAndStartAnimation("CamBeta", this.sceneManager.camera, "beta", 30, 25, this.sceneManager.camera.beta, p.beta, BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT);
-          }
-        });
-      }
-    });
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  window.app = new RocketAssemblyApp();
-});
+function renderPasos(rutaId) {
+  const el = document.getElementById('pasos');
+  if (!el) return;
+  const pasoActual = PASO_RUTA[rutaId] || 0;
+  if (!pasoActual) {
+    el.classList.add('oculto');
+    return;
+  }
+  el.classList.remove('oculto');
+  const pasos = [
+    [1, 'Ensamblar cohete', 'ensamblaje'],
+    [2, 'Probar y volar', 'pruebas'],
+    [3, 'Ver resultados', 'resultados']
+  ];
+  el.innerHTML = pasos.map(([n, txt, r]) => {
+    const cls = n === pasoActual ? 'paso activo' : n < pasoActual ? 'paso hecho' : 'paso';
+    return `<a class="${cls}" href="#/${r}"><span class="paso-num">${n < pasoActual ? '✓' : n}</span><span>${txt}</span></a>`;
+  }).join('');
+}
+
+function setupShellControles(app) {
+  const root = document.getElementById('app');
+  const btnSidebar = document.getElementById('btn-sidebar');
+  const btnFs = document.getElementById('btn-fullscreen');
+  const immBar = document.getElementById('controles-inmersivos');
+  const btnImmMenu = document.getElementById('btn-menu-inmersivo');
+  const btnImmExit = document.getElementById('btn-salir-inmersivo');
+  const btnCloseMob = document.getElementById('btn-cerrar-menu-inmersivo');
+  const langSel = document.getElementById('language-select');
+
+  if (btnSidebar) {
+    btnSidebar.onclick = () => {
+      const oculto = root.classList.toggle('sidebar-oculto');
+      btnSidebar.setAttribute('aria-expanded', String(!oculto));
+      btnSidebar.querySelector('span').textContent = oculto ? 'Mostrar menú' : 'Ocultar menú';
+      app.sceneManager?.engine?.resize();
+    };
+  }
+  if (btnCloseMob) {
+    btnCloseMob.onclick = () => {
+      root.classList.remove('menu-inmersivo-abierto');
+      if (window.innerWidth <= 900) root.classList.add('sidebar-oculto');
+    };
+  }
+
+  const syncImm = () => {
+    const activo = root.classList.contains('modo-pantalla-completa');
+    const barraEl = document.getElementById('barra');
+    if (barraEl) barraEl.hidden = activo;
+    if (immBar) immBar.hidden = !activo;
+    if (btnFs) {
+      btnFs.setAttribute('aria-pressed', String(activo));
+      btnFs.querySelector('span').textContent = activo ? 'Salir pantalla completa' : 'Pantalla completa';
+    }
+    app.sceneManager?.engine?.resize();
+    app.hud?.resize();
+  };
+
+  const toggleFullscreen = () => {
+    const activo = root.classList.contains('modo-pantalla-completa');
+    if (!activo) {
+      root.classList.add('modo-pantalla-completa');
+      syncImm();
+      if (!navigator.webdriver && !document.fullscreenElement) {
+        try { Promise.resolve(document.documentElement.requestFullscreen?.()).catch(() => {}); } catch { /* CSS fallback */ }
+      }
+    } else {
+      root.classList.remove('modo-pantalla-completa', 'menu-inmersivo-abierto');
+      syncImm();
+      if (document.fullscreenElement) {
+        try { Promise.resolve(document.exitFullscreen?.()).catch(() => {}); } catch { /* ok */ }
+      }
+    }
+  };
+
+  if (btnFs) btnFs.onclick = toggleFullscreen;
+  if (btnImmExit) btnImmExit.onclick = toggleFullscreen;
+  if (btnImmMenu) {
+    btnImmMenu.onclick = () => {
+      const open = root.classList.toggle('menu-inmersivo-abierto');
+      btnImmMenu.setAttribute('aria-expanded', String(open));
+    };
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && root.classList.contains('modo-pantalla-completa')) {
+      root.classList.remove('modo-pantalla-completa', 'menu-inmersivo-abierto');
+      syncImm();
+    }
+  });
+
+  if (langSel) {
+    langSel.value = app.getLanguageCode();
+    langSel.onchange = (e) => {
+      app.setLanguageCode(e.target.value);
+      renderSidebar(null, app);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+  }
+}
+
+async function boot() {
+  window.__progreso?.(5, 'Preparando módulos AETHER…');
+  precargar(['ok', 'alerta', 'pieza', 'libro', 'fuego', 'velocidad', 'termometro', 'presion', 'combustible', 'electricidad', 'rocket', 'luna', 'viento', 'engrane']);
+
+  const app = new AetherAppBridge();
+  window.__AETHER_APP = app;
+
+  try {
+    await app.init((p, txt) => window.__progreso?.(p, txt));
+
+    const rutas = {
+      inicio: HomeScreen(app),
+      ensamblaje: AssemblyScreen(app),
+      pruebas: TrialsScreen(app),
+      estres: StressScreen(app),
+      resultados: ResultsScreen(app),
+      libros: BooksScreen(app),
+      biblioteca: LibraryScreen(app),
+      ruta: RouteScreen(app),
+      proyecto: ProjectScreen(app),
+      bitacora: BitacoraScreen(app),
+      configuracion: SettingsScreen(app)
+    };
+
+    const router = new Router(rutas, {
+      alCambiar(id) {
+        app.activeRoute = id;
+        const root = document.getElementById('app');
+        if (root) {
+          root.dataset.ruta = id;
+          if (id !== 'pruebas' && id !== 'ensamblaje' && id !== 'estres') {
+            root.classList.remove('modo-pantalla-completa', 'menu-inmersivo-abierto');
+            const imm = document.getElementById('controles-inmersivos');
+            if (imm) imm.hidden = true;
+            const barraEl = document.getElementById('barra');
+            if (barraEl) barraEl.hidden = false;
+            const btnFs = document.getElementById('btn-fullscreen');
+            if (btnFs) {
+              btnFs.setAttribute('aria-pressed', 'false');
+              const sp = btnFs.querySelector('span');
+              if (sp) sp.textContent = 'Pantalla completa';
+            }
+          }
+        }
+        const [sup, tit] = TITULOS[id] || TITULOS.inicio;
+        const elSup = document.getElementById('barra-sup');
+        const elTit = document.getElementById('barra-titulo');
+        if (elSup) elSup.textContent = sup;
+        if (elTit) elTit.textContent = tit;
+
+        document.querySelectorAll('#nav a').forEach((a) => {
+          const act = a.dataset.ruta === id;
+          a.classList.toggle('nx-active', act);
+          if (act) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        renderPasos(id);
+      }
+    });
+
+    renderSidebar(router, app);
+    setupShellControles(app);
+    await router.resolver();
+
+    const cargando = document.getElementById('cargando');
+    if (cargando) cargando.classList.add('oculto');
+    if (window.__cgTips) clearInterval(window.__cgTips);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then((reg) => reg?.update?.()).catch(() => {});
+    }
+  } catch (err) {
+    console.error('Error al iniciar AETHER:', err);
+    const cargando = document.getElementById('cargando');
+    const estado = document.getElementById('cg-estado');
+    if (cargando) cargando.classList.add('error');
+    if (estado) estado.textContent = `No se pudo iniciar: ${err.message}. Recarga la página o revisa el servidor local.`;
+  }
+}
+
+boot();

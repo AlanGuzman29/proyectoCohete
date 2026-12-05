@@ -1,0 +1,14 @@
+{
+  "source": "Babylon.js, distribuido bajo Apache-2.0; licencia incluida.",
+  "retrieved": "2026-11-10",
+  "urls": [
+    "https://cdn.babylonjs.com/babylon.js",
+    "https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js",
+    "https://raw.githubusercontent.com/BabylonJS/Babylon.js/master/license.md"
+  ],
+  "sha256": {
+    "babylon.js": "fb8b3ea84eafd0b8133964b09a4e12501487585f6f40b71b719c2ecf48b14479",
+    "babylonjs.loaders.min.js": "c20deb85772d2f7ba0b70ccae74a79a6fe0b0d6b7eaba4721154a808929cfee7",
+    "LICENSE.txt": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6"
+  }
+}

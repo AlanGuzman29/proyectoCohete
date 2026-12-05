@@ -1,0 +1,69 @@
+{
+  "titulo": "Libro 3 · Física Orbital, Max-Q y Retorno Reutilizable",
+  "paginas": [
+    {
+      "titulo": "Ecuación del Cohete de Tsiolkovsky (Δv)",
+      "dimension": "Matemáticas · Mecánica Espacial",
+      "parrafos": [
+        "La variación total de velocidad (Δv) que puede entregar una etapa depende linealmente de su impulso específico Isp y logarítmicamente de la razón de masas m0/mf:",
+        "Δv = Isp · g0 · ln(m0 / mf), donde m0 es la masa húmeda inicial (estructura + carga + propelente), mf es la masa seca final sin propelente y g0 = 9.81 m/s².",
+        "Por la naturaleza logarítmica de la ecuación, llegar a Órbita Terrestre Baja (~7800 m/s de velocidad orbital más pérdidas gravitatorias y aerodinámicas ≈ 9300 m/s totales) resulta prácticamente imposible en una sola etapa sin estructuras ultraligeras: separar la Etapa 1 vacía reduce drásticamente el peso muerto."
+      ],
+      "consejos": [
+        "Usa la calculadora matemática de la Ruta STEAM (Fase M) para comprobar tu Δv antes de pasar al taller."
+      ],
+      "pruebalo": [
+        { "texto": "Ir a Fase M · Matemáticas", "ruta": "#/ruta" },
+        { "texto": "Ver gráfica de velocidad en Resultados", "ruta": "#/resultados" }
+      ]
+    },
+    {
+      "titulo": "Empuje-Peso (TWR) y Giro Gravitatorio",
+      "dimension": "Ciencia · Dinámica de Ascenso",
+      "parrafos": [
+        "El empuje-peso inicial TWR = F / (m0 · g0) debe superar estrictamente 1.0 para que el vehículo abandone la torre de lanzamiento LUT. Si TWR < 1, el cohete colapsa sobre la plataforma.",
+        "Un TWR óptimo en plataforma oscila entre 1.30 y 1.65: suficiente para vencer la gravedad sin perder exceso de propelente en ascenso vertical, pero sin acelerar tan violento en capas bajas que dispare Max-Q."
+      ],
+      "pasos": [
+        "Despegue vertical (0–1.5 km) para librar la torre LUT con seguridad.",
+        "Pitch-over y giro gravitatorio controlado conforme aumenta la componente tangencial vx.",
+        "Estrangulamiento temporal cerca de Max-Q para proteger el fuselaje."
+      ]
+    },
+    {
+      "titulo": "Presión Dinámica Máxima (Max-Q)",
+      "dimension": "Ciencia · Aerodinámica Compresible",
+      "parrafos": [
+        "Durante el ascenso suceden dos fenómenos opuestos: la velocidad v crece rápidamente mientras la densidad atmosférica ρ cae de forma exponencial con la altitud.",
+        "Su producto Q = 0.5 · ρ · v² alcanza un máximo pronunciado conocido como Max-Q entre los 10 y 15 km de altura (típicamente 28 a 38 kPa). Es el momento de mayor carga aerodinámica lateral y axial sobre la cofia y el anillo interetapa."
+      ],
+      "pregunta": "¿Por qué Q vuelve a descender casi a cero por encima de 50 km aunque el cohete viaje a más de Mach 5?",
+      "pruebalo": [
+        { "texto": "Explorar Max-Q por altitud", "ruta": "#/estres" }
+      ]
+    },
+    {
+      "titulo": "Sobrevuelo Lunar y Órbita de Transferencia",
+      "dimension": "Tecnología · Astrodinámica",
+      "parrafos": [
+        "Mientras una inserción LEO busca equilibrar fuerza centrífuga v²/(R + h) con gravedad a ~200 km (perigeo >= 160 km), una misión de sobrevuelo lunar requiere una Inyección Translunar (TLI) mediante la Etapa 3.",
+        "El modo Misión Lunar del simulador modela la trayectoria tridimensional hacia la Luna, el arco gravitatorio circundante alrededor de su hemisferio lejano y el retorno hacia el corredor terrestre."
+      ],
+      "pruebalo": [
+        { "texto": "Lanzar Misión Lunar en Pruebas", "ruta": "#/pruebas" }
+      ]
+    },
+    {
+      "titulo": "Recuperación en Barcaza Autónoma ASDS",
+      "dimension": "Tecnología · Control Automatizado",
+      "parrafos": [
+        "Después del corte de motores principales (MECO) y la separación, el booster de primera etapa ejecuta un giro aeropropulsado, despliega sus aletas de rejilla en reentrada hipersónica y reserva suficiente propelente para el encendido final de aterrizaje.",
+        "Para validar la recuperación reutilizable en Cohete STEAM, el contacto sobre la cubierta de la barcaza ASDS debe producirse con patas desplegadas, dentro del radio de cubierta y con velocidad residual <= 0.15 m/s."
+      ],
+      "pruebalo": [
+        { "texto": "Simular aterrizaje autónomo", "ruta": "#/pruebas" },
+        { "texto": "Analizar métricas de descenso", "ruta": "#/resultados" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "nominal",
+      "titulo": "Lanzamiento Nominal Reutilizable",
+      "categoria": "Órbita LEO + Barcaza ASDS",
+      "objetivo": "Llevar la Etapa 2 a órbita estable (>= 160 km) y aterrizar la Etapa 1 en la barcaza a <= 0.15 m/s.",
+      "recomendacion": "Mantener todas las piezas montadas (9/9), combustibles emparejados y patas desplegadas."
+    },
+    {
+      "id": "lunarFlyby",
+      "titulo": "Misión Lunar (Ida, Vuelta a la Luna y Base)",
+      "categoria": "Astrodinámica Cislunar",
+      "objetivo": "Ejecutar Inyección Translunar (TLI), rodear la Luna en trayectoria libre y regresar al corredor base.",
+      "recomendacion": "Verifica carga al 100% en Etapa 3 (#6) con HYDROLOX o Familia C."
+    },
+    {
+      "id": "shortCircuit",
+      "titulo": "Cortocircuito Eléctrico en Ascenso",
+      "categoria": "Fallo Eléctrico / Térmico",
+      "objetivo": "Observar cómo una caída en el bus de 28V (> 350 A) degrada el enfriamiento regenerativo.",
+      "recomendacion": "Activa un ensayo para diagnosticar wallK y voltaje antes del fallo."
+    },
+    {
+      "id": "overpressure",
+      "titulo": "Sobrepresión en Tanques (> 65 bar)",
+      "categoria": "Propulsión y Criogenia",
+      "objetivo": "Estudiar la ruptura del tanque por válvula bloqueada o propelente incompatible.",
+      "recomendacion": "Vigila el manómetro del HUD y los avisos de cavitación antes de T+15 s."
+    },
+    {
+      "id": "structuralCollapse",
+      "titulo": "Colapso Estructural en Max-Q",
+      "categoria": "Aerodinámica y Estructuras",
+      "objetivo": "Analizar la fractura cuando Q = ½ρv² supera la resistencia de uniones débiles o viento fuerte.",
+      "recomendacion": "Explora la gráfica de estrés por sección en la pestaña Estrés estructural."
+    },
+    {
+      "id": "noLegsCrash",
+      "titulo": "Aterrizaje Sin Patas de Aterrizaje",
+      "categoria": "Recuperación / Control",
+      "objetivo": "Demostrar que incluso con buen guiado, el contacto sin tren de aterrizaje destruye la Etapa 1.",
+      "recomendacion": "Activa patas de aterrizaje o despliega manualmente con el botón de control."
+    },
+    {
+      "id": "lowGravityMoon",
+      "titulo": "Entorno Lunar (g = 1.62 m/s²)",
+      "categoria": "Física Comparativa",
+      "objetivo": "Comprobar cómo el TWR se multiplica ~6× bajo gravedad lunar con atmósfera casi nula.",
+      "recomendacion": "Compara aceleración inicial y ausencia de pico Max-Q."
+    }
+  ]
+}

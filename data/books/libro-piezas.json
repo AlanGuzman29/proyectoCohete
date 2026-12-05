@@ -1,0 +1,94 @@
+{
+  "titulo": "Libro 1 · Arquitectura y Piezas del Cohete Orbital",
+  "paginas": [
+    {
+      "titulo": "Mapa de las 9 secciones del lanzador",
+      "dimension": "Ingeniería · Mecánica Estructural",
+      "parrafos": [
+        "Un cohete orbital reutilizable divide sus funciones en nueve secciones apiladas desde las toberas principales (#1) hasta la torre de escape (#9). Cada sección puede configurarse en tres familias técnicas: Familia A (Clásica RP-1/LOX), Familia B (Compacta Metano Reutilizable) y Familia C (Pesada Criogénica Hidrógeno + Boosters).",
+        "Mezclar piezas sin verificar adaptadores de diámetro ni compatibilidad de propelentes genera fugas criogénicas, cavitación en turbobombas y eventual explosión RUD (Rapid Unscheduled Disassembly) en el simulador."
+      ],
+      "tabla": {
+        "columnas": ["Sección", "Función principal", "Familia A · Clásica", "Familia B · Compacta", "Familia C · Pesada"],
+        "filas": [
+          ["#1 Motores S1", "Empuje de despegue y aterrizaje", "5× F-1 (KEROLOX)", "3× Raptor (METLOX)", "4× RS-68 + SRB (HYDROLOX)"],
+          ["#2 Tanque S1 + Patas", "Almacenar propelente S1 y aterrizar", "Cilindro blanco/negro AL-Li", "Acero INOX térmico cian", "Espuma criogénica naranja + SRB"],
+          ["#3 Anillo interetapa", "Soportar S2 y estabilizar reentrada", "Aletas delta + anillo grafito", "Hot-staging calado compacto", "Anillo reforzado pesado"],
+          ["#4 Etapa 2", "Ascenso a atmósfera alta", "Tanque S-II + 5× J-2", "Etapa metano ligera", "Etapa criogénica pesada"],
+          ["#5 Transición + Grid Fins", "Guiado hipersónico y acople S3", "Adaptador troncocónico", "Adaptador compacto + aletas Ti", "Transición ancha reforzada"],
+          ["#6 Etapa 3 Orbital", "Inyección LEO / Translunar (TLI)", "S-IVB + J-2 reencendible", "Módulo de transferencia ligero", "Impulsor criogénico TLI"],
+          ["#7 Cofia Aerodinámica", "Proteger carga en Max-Q", "Ojiva clásica blanca", "Cofia bivalva azul oscura", "Cofia Hammerhead amplia"],
+          ["#8 Módulo de Servicio", "Potencia 28V, RCS y energía solar", "Cuerpo cilíndrico + antenas", "2 alas solares cian", "4 paneles en X de alta potencia"],
+          ["#9 Cápsula y Escape LES", "Tripulación y salvamento", "Apolo + torre LES celosía", "Cápsula Crew sin torre", "Cápsula Orion + torre ojival"]
+        ]
+      },
+      "consejos": [
+        "Para desbloquear todas las familias sin fricciones, activa el 'Modo exposición' en el encabezado superior o completa la Ruta STEAM.",
+        "En Ensamblaje 3D puedes arrastrar piezas desde la paleta izquierda directamente sobre los anillos magnéticos del cohete."
+      ],
+      "pruebalo": [
+        { "texto": "Abrir Ensamblaje 3D", "ruta": "#/ensamblaje" },
+        { "texto": "Ver estrés por sección", "ruta": "#/estres" }
+      ]
+    },
+    {
+      "titulo": "Motores y Toberas (#1, #4, #6)",
+      "dimension": "Ciencia · Termodinámica de Propulsión",
+      "parrafos": [
+        "El conjunto motor transforma energía química de la cámara de combustión en energía cinética de gases supersónicos. A nivel del mar (#1), una relación de áreas Ae/At moderada evita la separación del chorro por presión atmosférica.",
+        "En el vacío espacial (#4 y #6), una campana mucho más ancha expande los gases hasta presiones cercanas a cero, elevando el impulso específico (Isp) hasta 380–452 s."
+      ],
+      "pasos": [
+        "Revisa el enfriamiento regenerativo (0 a 1): el propio propelente frío circula por microcanales de la pared antes de entrar al inyector.",
+        "Si la temperatura de pared (wallK) supera 1120 K, las aleaciones de níquel pierden resistencia y ocurre colapso térmico.",
+        "En modo reutilizable, solo los motores principales de la Etapa 1 tienen capacidad de reencendido en vuelo supersónico y descenso."
+      ],
+      "pregunta": "¿Por qué una tobera diseñada para vacío pierde eficiencia al encenderse a 0 km sobre la plataforma?",
+      "pruebalo": [
+        { "texto": "Probar parámetros en Laboratorio", "ruta": "#/pruebas" }
+      ]
+    },
+    {
+      "titulo": "Tanques Criogénicos (#2, #4) y Combustibles",
+      "dimension": "Ingeniería · Criogenia y Presurización",
+      "parrafos": [
+        "Los tanques aeroespaciales son recipientes de pared delgada presurizados entre 12 y 65 bar para evitar el pandeo axial durante el ascenso. El peso seco del tanque define la fracción estructural crítica en la ecuación de Tsiolkovsky.",
+        "Cada familia de motores exige un propelente específico: KEROLOX (290 K / LOX 90 K), METLOX (111 K / LOX 90 K) o HYDROLOX (20 K / LOX 90 K). Cargar un combustible incompatible dispara la ebullición criogénica, la presión sobrepasa 65 bar y provoca una explosión RUD."
+      ],
+      "consejos": [
+        "Utiliza el botón 'Emparejar combustibles' en Ensamblaje o Pruebas cuando cambies entre Familias A, B y C.",
+        "Recuerda verificar que la carga de los tanques sea al menos 75–100% antes de despegar."
+      ],
+      "pruebalo": [
+        { "texto": "Ajustar combustibles en Ensamblaje", "ruta": "#/ensamblaje" }
+      ]
+    },
+    {
+      "titulo": "Interetapa, Aletas de Rejilla y Patas (#3, #5)",
+      "dimension": "Tecnología · Control y Recuperación",
+      "parrafos": [
+        "El anillo interetapa (#3) transfiere cientos de toneladas de compresión axial entre la Etapa 1 y la Etapa 2 y aloja el sistema neumático o hot-staging de separación.",
+        "Para recuperar el booster sobre la barcaza autónoma ASDS, las aletas de rejilla de titanio (#5) controlan cabeceo y guiñada a velocidades supersónicas, y las patas desplegables absorben el contacto a <= 0.15 m/s."
+      ],
+      "consejos": [
+        "Desactivar las patas de aterrizaje o exceder 0.15 m/s en barcaza provoca colapso estructural al impacto.",
+        "Sin aletas de rejilla en reentrada hipersónica, el booster pierde estabilidad aerodinámica por debajo de 42 km."
+      ],
+      "pruebalo": [
+        { "texto": "Ensayar retorno en barcaza", "ruta": "#/pruebas" }
+      ]
+    },
+    {
+      "titulo": "Cofia, Módulo de Servicio y Cápsula LES (#7, #8, #9)",
+      "dimension": "Arte y Diseño · Ergonomía de Carga Útil",
+      "parrafos": [
+        "La cofia (#7) encierra la carga útil en una ojiva de baja resistencia que absorbe las cargas pico alrededor de Max-Q (~12 km). Una vez fuera de la atmósfera densa, se eyecta para ahorrar masa.",
+        "El módulo de servicio (#8) aporta el bus eléctrico de 28 V y paneles solares, mientras la cápsula superior y su torre de escape LES (#9) garantizan el rescate rápido de la tripulación ante anomalías tempranas."
+      ],
+      "pregunta": "¿Qué función cumple el ángulo cónico de la cofia frente a una superficie plana durante la barrera del sonido?",
+      "pruebalo": [
+        { "texto": "Inspeccionar zonas críticas de estrés", "ruta": "#/estres" }
+      ]
+    }
+  ]
+}

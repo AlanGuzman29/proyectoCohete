@@ -2,130 +2,87 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ensamblador 3D de Cohete Orbital Multietapa | Equipo 9</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081c2b">
+  <title>AETHER · Cohete Orbital Reutilizable 3D · Equipo 9</title>
+  <link rel="icon" href="./src/assets/icons/rocket.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./src/assets/styles/tokens.css">
   <link rel="stylesheet" href="./src/assets/styles/main.css">
-  
-  <!-- Motor Gráfico 3D Babylon.js (RNF-05) -->
-  <script src="https://cdn.babylonjs.com/babylon.js"></script>
-  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+  <link rel="stylesheet" href="./src/assets/styles/screens.css">
+  <link rel="stylesheet" href="./src/assets/styles/nautilus.css">
+  <link rel="stylesheet" href="./src/assets/styles/steam.css">
 </head>
 <body>
-  <div id="app-container">
-    <!-- Lienzo 3D Interactivo a pantalla completa -->
-    <canvas id="renderCanvas"></canvas>
-
-    <!-- Barra Superior Limpia y Minimalista -->
-    <header class="header-bar">
-      <div class="brand-section">
-        <div class="brand-title">Cohete Orbital Saturn V</div>
-        <div class="brand-subtitle">9 PARTES • 27 VARIANTES</div>
-      </div>
-
-      <!-- Barra de Progreso de Ensamblaje -->
-      <div class="assembly-tracker">
-        <span class="tracker-label">Piezas Ensambladas:</span>
-        <strong id="assembly-counter" class="tracker-count">9 / 9</strong>
-        <div class="tracker-bar-bg">
-          <div id="assembly-progress-bar" class="tracker-bar-fill" style="width: 100%;"></div>
-        </div>
-      </div>
-
-      <!-- Selectores de Cámara Rápida -->
-      <div class="header-actions">
-        <div class="camera-nav">
-          <button id="cam-full" class="btn-cam active" title="Vista Cohete Completo">Completo</button>
-          <button id="cam-capsule" class="btn-cam" title="Detalle Superior (Módulo de Mando y Torre LES)">Cápsula</button>
-          <button id="cam-engines" class="btn-cam" title="Detalle de los motores y aletas seleccionados">Motores</button>
-          <button id="cam-tower" class="btn-cam" title="Vista Torre de Lanzamiento Roja">Torre LUT</button>
-        </div>
-      </div>
-    </header>
-
-    <aside class="parts-panel" aria-labelledby="parts-heading">
-      <div class="parts-panel-heading">
-        <div><span class="parts-eyebrow">TALLER DE MONTAJE</span><h1 id="parts-heading">Piezas del cohete</h1></div>
-        <button id="btn-toggle-parts" class="btn-cam" aria-expanded="true" aria-controls="parts-panel-body">Ocultar</button>
-      </div>
-      <div id="parts-panel-body">
-        <p class="parts-intro">Selecciona una pieza para localizarla en el modelo y controlar su montaje.</p>
-        <label class="parts-filter-label" for="parts-category">Sección del cohete</label>
-        <select id="parts-category">
-          <option value="all">Todas las secciones</option>
-          <option value="propulsion">Propulsión y primera etapa</option>
-          <option value="stages">Etapas superiores</option>
-          <option value="apollo">Módulos Apolo y escape</option>
-        </select>
-        <div id="parts-list" class="parts-list" aria-label="Piezas disponibles"></div>
-        <div class="part-detail">
-          <span class="parts-eyebrow">PIEZA SELECCIONADA</span>
-          <h2 id="menu-part-name">Selecciona una pieza</h2>
-          <p id="menu-part-description">Elige una de las nueve piezas del menú.</p>
-          <p id="menu-part-status" role="status" aria-live="polite"></p>
-          <div class="part-menu-actions">
-            <button id="btn-focus-part" class="btn-action btn-secondary" disabled>Ver de cerca</button>
-            <button id="btn-toggle-part" class="btn-action btn-secondary" disabled>Separar pieza</button>
-          </div>
-        </div>
-      </div>
+  <div id="app" data-ruta="inicio">
+    <!-- Barra lateral estilo NAUTILUS (generada por src/main.js) -->
+    <aside id="sidebar" class="nx-sidebar" aria-label="Menú lateral de módulos">
+      <a class="nx-brand" href="#/inicio" aria-label="AETHER, ir al inicio">
+        <span class="nx-brand-icon" aria-hidden="true">🚀</span>
+        <span><b>AETHER</b><small>COHETE STEAM · EQ. 9</small></span>
+      </a>
+      <button id="btn-cerrar-menu-inmersivo" class="nx-view-btn nx-close-immersive" type="button" aria-label="Cerrar menú de navegación">✕ <span>Cerrar menú</span></button>
+      <nav id="nav" aria-label="Navegación principal"></nav>
+      <div class="nx-sidebar-foot"><span class="nx-online"></span> MOTOR BABYLON 3D · OFFLINE</div>
     </aside>
 
-    <!-- Indicador Flotante de la Pieza Seleccionada / Arrastrada -->
-    <div id="part-info-pill" class="part-info-floating">
-      <div class="pill-dot"></div>
-      <div class="pill-content">
-        <div id="selected-part-name" class="part-name">Saturn V Ensamblado</div>
-        <div id="selected-part-status" class="part-desc">Haz clic en cualquier pieza y arrástrala verticalmente para desarmar o encajar.</div>
-      </div>
-    </div>
+    <div id="contenido">
+      <!-- Barra superior (oculta en Inicio porque HomeScreen incluye su propio encabezado hero) -->
+      <header id="barra">
+        <div>
+          <span class="nx-eyebrow" id="barra-sup"></span>
+          <h1 id="barra-titulo"></h1>
+        </div>
+        <div class="nx-header-actions">
+          <div id="pasos" class="pasos oculto"></div>
+          <label class="nx-lang-wrap" title="Idioma / Language">
+            <select id="language-select" aria-label="Idioma / Language">
+              <option value="es">ES</option>
+              <option value="en">EN</option>
+            </select>
+          </label>
+          <button id="btn-sidebar" class="nx-view-btn" type="button" aria-controls="sidebar" aria-expanded="true" title="Ocultar menú lateral">☰ <span>Ocultar menú</span></button>
+          <button id="btn-fullscreen" class="nx-view-btn" type="button" title="Activar pantalla completa">⛶ <span>Pantalla completa</span></button>
+        </div>
+      </header>
 
-    <!-- Barra Inferior Flotante de Montaje y Despiece -->
-    <div class="bottom-dock">
-      <div class="assembly-controls-card">
-        <!-- Control Deslizante de Vista Explosionada (Despiece) -->
-        <div class="slider-control-group">
-          <div class="slider-header">
-            <span class="slider-title">Despiece / Vista Explosionada:</span>
-            <span id="exploded-label" class="slider-val">Ensamblado</span>
+      <main id="main">
+        <section id="panel"></section>
+        <section id="stage" aria-label="Escenario 3D del cohete orbital y plataforma de lanzamiento">
+          <div id="controles-inmersivos" class="controles-inmersivos" aria-label="Controles de pantalla completa" hidden>
+            <button id="btn-menu-inmersivo" class="nx-view-btn" type="button" aria-controls="sidebar" aria-expanded="false" title="Mostrar navegación">☰ <span>Menú</span></button>
+            <button id="btn-salir-inmersivo" class="nx-view-btn" type="button" title="Salir de pantalla completa">⤢ <span>Salir de pantalla completa</span></button>
           </div>
-          <input id="exploded-slider" type="range" min="0" max="100" value="0" class="custom-range-slider" title="Desliza para separar o unir las piezas del cohete">
-        </div>
-
-        <div class="toolbar-v-divider"></div>
-
-        <!-- Botones de Acción de Ensamblaje -->
-        <div class="assembly-actions-group">
-          <!-- Botón Desarmar para Montaje Manual (Puzzle 3D por Arrastre) -->
-          <button id="btn-disassemble-manual" class="btn-action btn-secondary" title="Separar las piezas para arrastrarlas y encajarlas una por una">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/>
-              <path d="M18 8l4 4-4 4"/>
-              <path d="M22 12H9"/>
-            </svg>
-            Desarmar (Arrastrar Piezas)
-          </button>
-
-          <!-- Botón Auto-Ensamblar Todo -->
-          <button id="btn-assemble-all" class="btn-action btn-secondary" title="Unir todas las piezas instantáneamente">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            Ensamblar Todo
-          </button>
-
-          <!-- Botón Lanzar Cohete (Retrae brazos de la torre roja y enciende motores) -->
-          <button id="btn-launch-rocket" class="btn-action btn-launch" title="Retrae los brazos de la torre e inicia el despegue">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>
-            </svg>
-            ¡Despegar!
-          </button>
-        </div>
-      </div>
+          <canvas id="render" aria-label="Vista 3D del cohete y trayectoria orbital" tabindex="0"></canvas>
+          <canvas id="hud"></canvas>
+          <div id="stage-cam-bar" class="stage-cam-bar oculto" aria-label="Cámaras de seguimiento"></div>
+          <div id="guia-colocacion" hidden role="status" aria-live="polite"></div>
+          <div id="estado-mision" hidden role="status" aria-live="polite"></div>
+          <div id="control-status" class="control-status oculto" aria-live="polite"></div>
+          <div id="ayuda" class="oculto"></div>
+          <div id="rud-modal" class="rud-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="rud-title"></div>
+        </section>
+      </main>
     </div>
   </div>
+  <div id="toasts"></div>
+  <div id="cargando">
+    <div class="cg-rayos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cg-motas" aria-hidden="true"></div>
+    <div class="cg-caja">
+      <div class="cg-logo">✦</div>
+      <b class="cg-titulo">AETHER</b>
+      <small class="cg-sub">COHETE ORBITAL REUTILIZABLE · EQUIPO 9</small>
+      <div class="cg-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <span id="cg-estado">Cargando laboratorio aeroespacial…</span>
+      <p id="cg-tip"></p>
+    </div>
+    <script src="./src/cargando.js"></script>
+  </div>
 
-  <!-- Script principal en Vanilla JS con ES6 Modules (RNF-02) -->
+  <!-- Babylon.js 9.35.0 local (RNF-05, 100% sin internet) -->
+  <script src="./src/vendor/babylon.js"></script>
+  <script src="./src/vendor/babylonjs.loaders.min.js"></script>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
